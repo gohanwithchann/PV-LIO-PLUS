@@ -1,5 +1,7 @@
 # MapManager 类和后端职责拆分评估与试点
 
+主节点现由 [mapping.cpp](../src/mapping.cpp) 编排每帧处理。[mapping_backend.cpp](../src/mapping_backend.cpp) 持有原生地图实现的唯一包含点，配置由 [config.cpp](../src/config.cpp) 独立编译。下文带旧行号的依赖分析记录拆分前的结构。
+
 ## 当前验收进度
 
 ### i-Octree 原生查询诊断

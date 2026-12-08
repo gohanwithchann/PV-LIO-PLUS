@@ -21,7 +21,7 @@ $$
 
 旧 $N<50$ 时会纳入整批，随后的统计可能冻结。保留 XYZ 采用独立的首批及追加规则，可能缺失已计入质心和散布的样本。`GridStats::isValid_` 表示执行过 SVD 改形，几何方向是否可靠还需检查。现有 `GetGridStats` 可按已知键读副本。新增只读候选查询应复用原生基准键、邻格顺序和整型边界检查，每点最多探测 1、7、19 或 27 格，返回键、质心和本次所需统计。查询在整个滤波期间作用于同一地图版本，逐格读取副本，帧结束后丢弃缓存。 [原生格接口](../include/map_manager/native/ig_lio/voxel_map.h#L47-L94) · [邻域与统计实现](../include/map_manager/native/ig_lio/voxel_map.cpp)
 
-当前 `ig_lio_plane` 在有限格域内按严格米制半径查保留点，以最近五点作 float QR 拟合。令 $n_f,d$ 为拟合系数、$n_W=n_f/\lVert n_f\rVert$ 为观测装配中的单位法向。创新为 $-(n_f^\mathsf{T}y+d)$，平面参数协方差为零。投影方差有限时，默认标量信息为 $1/\max(10^{-9}\,\mathrm{m^2},n_W^\mathsf{T}C_{\rm point,W}n_W)$。这里的 $C_{\rm point,W}$ 即包含当前 EKF 位姿、外参协方差块的 `cov_world`。GICP 使用独立的体素对应类型，帧级输入由源点索引、LiDAR 系几何形状，以及格键、世界系质心和目标形状构成。`nearest_point_count`、`nearest_max_range` 与 `plane_fit_threshold` 用于点面路径。 [本地点面适配](../src/map_manager/backends/ig_lio_backend.cpp#L101-L149) · [平面匹配字段](../src/map_manager/point_plane.cpp#L58-L76) · [公共协方差和点面装配](../src/mapping.cpp)
+当前 `ig_lio_plane` 在有限格域内按严格米制半径查保留点，以最近五点作 float QR 拟合。令 $n_f,d$ 为拟合系数、$n_W=n_f/\lVert n_f\rVert$ 为观测装配中的单位法向。创新为 $-(n_f^\mathsf{T}y+d)$，平面参数协方差为零。投影方差有限时，默认标量信息为 $1/\max(10^{-9}\,\mathrm{m^2},n_W^\mathsf{T}C_{\rm point,W}n_W)$。这里的 $C_{\rm point,W}$ 即包含当前 EKF 位姿、外参协方差块的 `cov_world`。GICP 使用独立的体素对应类型，帧级输入由源点索引、LiDAR 系几何形状，以及格键、世界系质心和目标形状构成。`nearest_point_count`、`nearest_max_range` 与 `plane_fit_threshold` 用于点面路径。 [本地点面适配](../src/map_manager/backends/ig_lio_backend.cpp#L101-L149) · [平面匹配字段](../src/map_manager/point_plane.cpp#L58-L76) · [公共协方差传播](../src/mapping_geometry.cpp) · [点面装配](../src/mapping_backend.cpp)
 
 ### 形状、单元与支持条件
 
@@ -35,7 +35,7 @@ $$
 C_{\rm shape}(n)=\ell_g^2\bigl(I-(1-\varepsilon)nn^\mathsf{T}\bigr).
 $$
 
-$\varepsilon=10^{-3}$ 是无量纲法向与切向谱比。首轮数值对照按米制坐标取 $\ell_g=1\,\mathrm m$，让两侧改形矩阵以 $\mathrm m^2$ 进入计算。这组数值定义几何权重，未由传感器噪声标定得到。$N$ 用于判定样本支持，矩阵描述局部散布形状。PV 的逐点测距/角度噪声、已有的含 $P$ 的 `cov_world` 和 `PlaneMatch::plane_cov` 分属其他模型，公共滤波仍单独消费预测 $P$。 [本地格形状计算](../include/map_manager/native/ig_lio/voxel_map.cpp#L411-L429) · [世界系协方差传播](../src/mapping.cpp#L218-L253)
+$\varepsilon=10^{-3}$ 是无量纲法向与切向谱比。首轮数值对照按米制坐标取 $\ell_g=1\,\mathrm m$，让两侧改形矩阵以 $\mathrm m^2$ 进入计算。这组数值定义几何权重，未由传感器噪声标定得到。$N$ 用于判定样本支持，矩阵描述局部散布形状。PV 的逐点测距/角度噪声、已有的含 $P$ 的 `cov_world` 和 `PlaneMatch::plane_cov` 分属其他模型，公共滤波仍单独消费预测 $P$。 [本地格形状计算](../include/map_manager/native/ig_lio/voxel_map.cpp#L411-L429) · [世界系协方差传播](../src/mapping_geometry.cpp)
 
 ## 三维残差与状态映射
 

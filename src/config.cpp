@@ -1,6 +1,6 @@
 /**
  * @file config.cpp
- * @brief ROS parameter loading for PV-LIO-PLUS.
+ * @brief 加载和校验建图节点的 ROS 参数。
  */
 
 #include "config.hpp"
@@ -10,12 +10,15 @@
 #include <algorithm>
 #include <cmath>
 #include <exception>
+#include <stdexcept>
 
-#include "map_manager/map_manager.h"
+#include "map_manager/map_config.h"
 #include "observation/weight_config.h"
+#include "preprocess.h"
 
 namespace pv_lio_plus
 {
+/** @brief 创建后端和预处理配置，并读取构建时指定的输出目录。 */
 Config::Config() : map_manager_config_(new MapManagerConfig), preprocess_(new Preprocess)
 {
 #if defined(ROOT_DIR)

@@ -77,6 +77,8 @@ ikd-tree 和 iVox 的 `nearest_max_range` 现统一以米表示。ikd-tree 将�
 
 ## 结构
 
+节点持有同一份建图状态。[主循环](src/mapping.cpp)调度每帧处理，[后端观测与地图更新](src/mapping_backend.cpp)调用原生地图，[几何变换](src/mapping_geometry.cpp)负责点与协方差，[诊断输出](src/mapping_diagnostics.cpp)记录耗时和逐查询数据。
+
 ```text
 激光雷达 / IMU
       |

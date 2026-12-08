@@ -206,7 +206,7 @@ The source of these behaviors is `MapManager` in
 configuration in [`map_types.h`](../include/map_manager/map_types.h) and
 [`map_config.h`](../include/map_manager/map_config.h), re-exported by
 [`map_manager.h`](../include/map_manager/map_manager.h), and
-the eleven observation paths in [`mapping.cpp`](../src/mapping.cpp), plus
+the eleven backend observation paths in [`mapping_backend.cpp`](../src/mapping_backend.cpp), plus
 [`hvox_observation.cpp`](../src/map_manager/hvox_observation.cpp), the iG map
 implementation in [`voxel_map.cpp`](../include/map_manager/native/ig_lio/voxel_map.cpp),
 and its [adaptation notes](../include/map_manager/native/ig_lio/SOURCE.md). In

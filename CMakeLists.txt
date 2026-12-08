@@ -102,6 +102,10 @@ set(PV_LIO_PLUS_MAP_MANAGER_ADAPTER_SOURCES
 add_executable(pv_lio_plus_node
   src/lio_main.cpp
   src/mapping.cpp
+  src/mapping_backend.cpp
+  src/mapping_geometry.cpp
+  src/mapping_diagnostics.cpp
+  src/config.cpp
   src/utils.cpp
   src/preprocess.cpp
   src/imu_processing.cpp
@@ -189,7 +193,7 @@ if(CATKIN_ENABLE_TESTING)
   endif()
   if(TARGET pv_lio_plus_map_contract_tests)
     # Native map headers define non-inline functions; the test includes the
-    # manager implementation in one translation unit, just as mapping.cpp does.
+    # manager implementation in one translation unit, just as mapping_backend.cpp does.
     target_include_directories(pv_lio_plus_map_contract_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     add_dependencies(pv_lio_plus_map_contract_tests ${catkin_EXPORTED_TARGETS})
     target_link_libraries(pv_lio_plus_map_contract_tests pv_lio_plus_hvox_native pv_lio_plus_i_octree_native

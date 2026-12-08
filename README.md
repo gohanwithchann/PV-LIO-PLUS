@@ -192,6 +192,8 @@ ground-truth accuracy or controlled performance ranking is claimed. See the
 
 ## Architecture
 
+[Frame loop and dispatch](src/mapping.cpp), [backend observations and map updates](src/mapping_backend.cpp), [point and covariance transforms](src/mapping_geometry.cpp), and [timing and query logs](src/mapping_diagnostics.cpp) share the node-owned mapping state.
+
 ```text
 LiDAR / IMU
     |

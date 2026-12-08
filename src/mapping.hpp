@@ -1,6 +1,6 @@
 /**
  * @file mapping.hpp
- * @brief PV-LIO-PLUS mapping state, lifecycle, and observation interface.
+ * @brief 建图节点的运行状态、地图生命周期和观测接口。
  */
 
 #pragma once
@@ -10,7 +10,9 @@
 #include <ros/ros.h>
 
 #include <Eigen/StdVector>
+#include <chrono>
 #include <cstddef>
+#include <cstdint>
 #include <fstream>
 #include <memory>
 #include <string>
@@ -33,21 +35,16 @@ class IgGicpObservation;
 }
 
 /**
- * @brief Owns one PV-LIO-PLUS mapping node and all mutable runtime state.
+ * @brief 持有单个建图节点的滤波器、地图、扫描缓存及 ROS 接口。
  *
- * Core mapping and observation methods are defined in mapping.cpp; ROS
- * callbacks, buffering, publication, and result persistence are defined in
- * utils.cpp.  The class remains internal to this ROS node.
+ * 主循环串行执行观测回调和地图更新，PublishSubscribe 持有传感器队列与发布器。
  */
 class Mapping
 {
    public:
     EIGEN_MAKE_ALIGNED_OPERATOR_NEW
 
-    /** @brief Constructs an unstarted mapping instance. */
     Mapping();
-
-    /** @brief Stops callbacks and releases the owned mapping state. */
     ~Mapping();
 
     Mapping(const Mapping&) = delete;
@@ -55,7 +52,6 @@ class Mapping
     Mapping(Mapping&&)                 = delete;
     Mapping& operator=(Mapping&&) = delete;
 
-    /** @brief Runs the ROS node after parameters and interfaces are ready. */
     int Run();
 
    private:
@@ -88,10 +84,31 @@ class Mapping
     M3D calc_lidar_cov_for_backend(const V3D& point) const;
 
     // ------------------------------ Map lifecycle ----------------------------
+    bool ConfigureMap();
     void InitializeMap();
     void UpdateMap();
+    PointCloudXYZI::Ptr SnapshotMap() const;
+    void PublishVoxelPlanes();
 
     // ----------------------------- Timing output ----------------------------
+    using TimingClock = std::chrono::steady_clock;
+
+    /** @brief 使用单调时钟计算当前阶段的耗时，单位毫秒。 */
+    static double ElapsedMilliseconds(const TimingClock::time_point start)
+    {
+        static_assert(TimingClock::is_steady, "Elapsed-time measurements require a monotonic clock");
+        return std::chrono::duration<double, std::milli>(TimingClock::now() - start).count();
+    }
+
+    /** @brief 时序日志读取的地图规模和修订号。 */
+    struct MapStatistics
+    {
+        std::size_t size_;        ///< 后端定义的原生条目数。
+        std::uint64_t revision_;  ///< 读取时的地图修订号。
+    };
+
+    MapStatistics ReadMapStatistics() const;
+    void PrepareFrameDiagnostics(double lidarEndTime);
     void OpenTimingLog();
     void WriteTimingLog(double lidar_end_time, bool converged);
     void CloseTimingLog();
@@ -165,12 +182,6 @@ class Mapping
     static Mapping* active_instance_;
 };
 
-/**
- * @brief Initializes and runs one PV-LIO-PLUS mapping instance.
- * @param argc Process argument count.
- * @param argv Process argument vector.
- * @return Node exit code.
- */
 int RunMappingNode(int argc, char** argv);
 
 }  // namespace pv_lio_plus
