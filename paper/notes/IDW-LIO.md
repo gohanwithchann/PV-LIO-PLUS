@@ -1,6 +1,8 @@
 # IDW-LIO · 用法向密度给点面观测加权
 
-2026 年 12 月 2 日首发的 arXiv v1，共 10 页。本文对应作者仓库的滤波实现 IDW-LIO-F 和优化实现 IDW-LIO-O。PV-LIO-PLUS 计划先评估两者共用的方向权重。 [本地 PDF](../IDW-LIO.pdf) · [论文版本](https://arxiv.org/abs/2612.03804v1) · [固定作者源码](https://github.com/MichaelGou-cn/IDW-LIO/tree/d64eaa9ff8a753a38bad811a9e720428d0835e60)
+论文题为 *Inverse Density Weighting for Degeneracy-Robust Point Cloud Registration in Information Imbalance Scenarios*。[本地 PDF](../IDW-LIO.pdf) 为 [arXiv:2612.03804v1](https://arxiv.org/abs/2612.03804v1)，2026-12-02，10 页；下文页码按此版计算。截至 2026-12-08 未查到正式发表记录，PDF 页眉中的期刊名不足以证明已发表。与[固定作者仓库](https://github.com/MichaelGou-cn/IDW-LIO/tree/d64eaa9ff8a753a38bad811a9e720428d0835e60)所带 10 页稿对照，v1 调整了作者顺序、相关工作和参考文献编号；第 3–5、8 页的文字提取一致。作者仓库稿未确认正式出版状态。
+
+本文对应作者仓库的滤波实现 IDW-LIO-F 和优化实现 IDW-LIO-O。PV-LIO-PLUS 计划先评估两者共用的方向权重。
 
 ## 为什么长走廊会受益
 

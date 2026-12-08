@@ -6,6 +6,8 @@ LiDAR(-inertial)
 Odometry*。作者项目：[VoxelMapPlus_Public](https://github.com/uestc-icsp/VoxelMapPlus_Public)；工作区对应地图头为
 [voxelmapplus_util.hpp](../../../../src/VoxelMapPlus_Public/include/voxelmapplus_util.hpp)。
 
+截至 2026-12-08，[arXiv 提交记录](https://arxiv.org/abs/2308.02799)只有 v1（2023-08-05）。正式发表在 *IEEE Robotics and Automation Letters* 9(1), 427–434, 2024，[DOI: 10.1109/LRA.2023.3333736](https://doi.org/10.1109/LRA.2023.3333736)。刊版署名顺序改为 Chang Wu、Yuan You、Yifei Yuan 等，并新增 Kaiyong Zhao。以下页码和表号除明确注明刊版外，均指本地 arXiv v1。
+
 ## 问题与地图表示
 
 逐体素独立拟合会把一整面墙或地面拆成许多小平面；小格支持点有限，法向和协方差也容易不稳定。VoxelMap++ 在概率平面体素之上加入在线相邻平面合并，希望让较大的共面结构提供更可靠的几何统计（pp.
@@ -25,6 +27,8 @@ $$
 
 每个体素以哈希键定位并保存平面估计。平面收敛后，以相邻平面的三参数估计及其协方差作为共享父平面的测量，经 Mahalanobis/$\chi^2$ 检验决定是否合并，再按协方差迹构造加权平均和合成协方差。这里融合的是平面估计，不是把所有子体素原始点的求和统计直接合成一个父平面。union-find 组织共享关系，并把最大深度剪枝到 2（p. 4，§III-C3，Eq. (9)–(11)、Algorithm 1）。
 
+版本差异：v1 的 Eq. (9) 记号未带父指针，Algorithm 1 则比较父平面；刊版 Eq. (9) 和 Algorithm 1 均显式使用两个父平面，并将 95% 检验阈值写为 $\chi^2(1)$（刊版 p. 430）。这里记录论文写法，不代表已独立验证该自由度假设。
+
 匹配仍用标量点面距离，但要对上述非单位法向及参数协方差做正确归一化传播。地图模块可与其它 LiDAR(-inertial) 系统配合，论文完整系统的滤波和预处理不因此成为可替换地图的一部分（pp. 4–5，Eq. (13)）。
 
 ## 作者实验
@@ -32,6 +36,8 @@ $$
 论文评估结构化城市路线和走廊、森林等退化场景，比较 VoxelMap、FAST-LIO2 等方法；报告轨迹精度、每帧耗时、内存和模块资源消耗（pp. 5–8，Tables
 I–IV）。城市实验检查长路线精度，困难场景用于检验合并策略对弱几何/有限体素支持点的影响；资源表拆出地图构建和状态估计开销。结果是作者在其传感器、参数和平台下的报告，不是 PV-LIO-PLUS
 的复现。
+
+刊版 Table I 还增加了 KITTI 序列、Point-LIO 及不合并平面的 `Ours (3DOF)` 对照（刊版 p. 432）；v1 的 Table I 只列 M2DGR 序列。
 
 ## 2026-11-15 对 PV-LIO-PLUS 的范围说明
 

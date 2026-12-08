@@ -1,6 +1,6 @@
 # FR-LIO
 
-论文：[FR-LIO.pdf](../FR-LIO.pdf)。标题为 *Fast and Robust Lidar-Inertial Odometry by Tightly-Coupled Iterated Kalman Smoother and Robocentric Voxels*（arXiv:2302.04031）。
+论文：[FR-LIO.pdf](../FR-LIO.pdf) 是 [arXiv:2302.04031v3](https://arxiv.org/abs/2302.04031v3)，2023-07-20，8 页；下文页码和图表按此预印本计算。arXiv 元数据题名带 `FR-LIO:` 前缀，本地 PDF 正文题名无此前缀。正式版题名同样不带此前缀，发表于 *IEEE Transactions on Intelligent Transportation Systems* 25(10):14486–14496，2024-05-02 在线发表，见 [IEEE 出版记录](https://doi.org/10.1109/TITS.2024.3391291)。正式版作者为 6 人，比 v3 的 4 人增加 Wei Liu 和 Xiangren Lv；出版摘要还提到真实场景。正式版全文本次未能访问，不能进一步比较方法与图表。（2026-12-08 核对）
 
 ## 背景和相关研究
 
@@ -64,7 +64,7 @@ RC-Vox 在机器人周围维护一个固定大小立方体。顶层数组 TLA �
 
 实验覆盖 NTU VIRAL、M2DGR、UrbanNav、Newer College 和自采 indoor，27 个序列；平台为 Ryzen 7 4800H、16 GB。统一 0.5 m 体素滤波和 4 点跳过。激进运动自采数据角速度最高 `21.8 rad/s`。
 
-精度 Table II 的平均值和 UrbanNav 模块时间：
+精度 Table II 的表现和 UrbanNav 整帧时间；下表三个方法均为单线程口径（Table III）：
 
 | 指标 | FAST-LIO2 | Faster-LIO | FR-LIO |
 | --- | ---: | ---: | ---: |

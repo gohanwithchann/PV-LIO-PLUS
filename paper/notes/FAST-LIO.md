@@ -6,6 +6,8 @@ Tightly-Coupled Iterated Kalman
 Filter*。作者项目：[hku-mars/FAST_LIO](https://github.com/hku-mars/FAST_LIO)；该仓库后续主线以
 FAST-LIO2 为主。
 
+截至 2026-12-08，[arXiv 提交记录](https://arxiv.org/abs/2010.08196)的最新版本为 v3（2021-04-14）。正式发表在 *IEEE Robotics and Automation Letters* 6(2), 3317–3324, 2021，[DOI: 10.1109/LRA.2021.3064227](https://doi.org/10.1109/LRA.2021.3064227)。[香港大学归档](https://hub.hku.hk/handle/10722/301527)将其公开 PDF 标为 `published_or_final_version`，但 PDF 首页未显示刊版卷页；本笔记以下页码和表号均指本地 arXiv v3。
+
 ## 问题与核心方法
 
 FAST-LIO 面向高速运动、非重复扫描和退化几何下的 LiDAR-inertial odometry。其核心是紧耦合迭代误差状态 Kalman filter：IMU

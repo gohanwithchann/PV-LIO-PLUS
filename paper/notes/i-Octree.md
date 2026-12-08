@@ -1,10 +1,8 @@
 # i-Octree
 
-论文：[i-Octree.pdf](../i-Octree.pdf)，arXiv v2（2309.08315v2），*i-Octree: A Fast,
-Lightweight, and
-Dynamic Octree for
-Proximity
-Search*。作者代码：[zhujun3753/i-octree](https://github.com/zhujun3753/i-octree)；
+论文：[i-Octree.pdf](../i-Octree.pdf) 是 [arXiv:2309.08315v2](https://arxiv.org/abs/2309.08315v2)，2024-02-29，7 页，题为 *i-Octree: A Fast, Lightweight, and Dynamic Octree for Proximity Search*；下文页码和图表按此预印本计算。正式版发表于 ICRA 2024 会议论文集，pp. 12290–12296，见 [IEEE DOI](https://doi.org/10.1109/ICRA57147.2024.10611019) 和 [会议书目](https://dblp.org/rec/conf/icra/ZhuL0WZ24.html)。正式版全文本次未能访问，不能判断其与 v2 的完整差异。（2026-12-08 核对）
+
+作者代码：[zhujun3753/i-octree](https://github.com/zhujun3753/i-octree)；
 本项目固定来源与适配差异见[本地源码说明](../../include/map_manager/native/i_octree/SOURCE.md)，
 适配后的核心见[i_octree.hpp](../../include/map_manager/native/i_octree/i_octree.hpp)。
 
@@ -29,7 +27,7 @@ PV 点面匹配，还需在查询返回后按公共适配器拟合局部平面�
 
 随机点实验比较树规模变化时的更新时间、查询耗时和内存；真实数据实验包括激光里程计地图更新、每扫描插入/重建时间以及轨迹误差（pp. 4–6，Tables
 I–VI、Figs.
-5–7）。摘要报告作者测试中相对同类结构平均运行时间减少；正文还讨论盒删除开销和不同数据序列上的精度/速度折衷。论文的 LIO
+5–7）。v2 摘要报告真实公开数据集的平均运行时间减少 19%；[作者项目页](https://sites.google.com/view/I-Octree)写运行时间减少超过 50%，未说明与 v2 的统计口径关系，不能直接混用。正文还讨论盒删除开销和不同数据序列上的精度/速度折衷。论文的 LIO
 应用实验并不等于本地适配后的表现。
 
 ## 2026-11-15 对 PV-LIO-PLUS 的范围说明

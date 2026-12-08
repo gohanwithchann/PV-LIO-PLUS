@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-14",
+  "checked_on": "2026-12-08",
   "inventory_updated_on": "2026-12-08",
   "canonical_papers": 20,
   "note_archives": 0,
@@ -16,7 +16,9 @@
       "source_repository": "https://github.com/hku-mars/VoxelMap",
       "author_source_status": "verified",
       "acquisition_url": "https://arxiv.org/pdf/2109.07082v5",
-      "notes": "notes/VoxelMap.md"
+      "notes": "notes/VoxelMap.md",
+      "arxiv_updated_on": "2022-07-08",
+      "publication_url": "https://doi.org/10.1109/LRA.2022.3187250"
     },
     {
       "algorithm": "VoxelMap++",
@@ -30,7 +32,9 @@
       "source_repository": "https://github.com/uestc-icsp/VoxelMapPlus_Public",
       "author_source_status": "verified",
       "acquisition_url": "https://arxiv.org/pdf/2308.02799v1",
-      "notes": "notes/VoxelMap++.md"
+      "notes": "notes/VoxelMap++.md",
+      "arxiv_updated_on": "2023-08-05",
+      "publication_url": "https://doi.org/10.1109/LRA.2023.3333736"
     },
     {
       "algorithm": "FAST-LIO",
@@ -44,7 +48,9 @@
       "source_repository": "https://github.com/hku-mars/FAST_LIO",
       "author_source_status": "verified",
       "acquisition_url": "https://arxiv.org/pdf/2010.08196v3",
-      "notes": "notes/FAST-LIO.md"
+      "notes": "notes/FAST-LIO.md",
+      "arxiv_updated_on": "2021-04-14",
+      "publication_url": "https://doi.org/10.1109/LRA.2021.3064227"
     },
     {
       "algorithm": "FAST-LIO2",
@@ -58,7 +64,9 @@
       "source_repository": "https://github.com/hku-mars/FAST_LIO",
       "author_source_status": "verified",
       "acquisition_url": "https://arxiv.org/pdf/2107.06829v1",
-      "notes": "notes/FAST-LIO2.md"
+      "notes": "notes/FAST-LIO2.md",
+      "arxiv_updated_on": "2021-07-14",
+      "publication_url": "https://doi.org/10.1109/TRO.2022.3141876"
     },
     {
       "algorithm": "ikd-Tree",
@@ -72,7 +80,9 @@
       "source_repository": "https://github.com/hku-mars/ikd-Tree",
       "author_source_status": "verified",
       "acquisition_url": "https://arxiv.org/pdf/2102.10808v1",
-      "notes": "notes/ikd-Tree.md"
+      "notes": "notes/ikd-Tree.md",
+      "arxiv_updated_on": "2021-02-22",
+      "publication_url": null
     },
     {
       "algorithm": "Faster-LIO / iVox",
@@ -86,7 +96,8 @@
       "source_repository": "https://github.com/gaoxiang12/faster-lio",
       "author_source_status": "verified",
       "acquisition_url": "https://github.com/gaoxiang12/faster-lio/blob/main/doc/faster-lio.pdf",
-      "notes": "notes/Faster-LIO.md"
+      "notes": "notes/Faster-LIO.md",
+      "publication_url": "https://doi.org/10.1109/LRA.2022.3152830"
     },
     {
       "algorithm": "C3P-VoxelMap",
@@ -100,7 +111,9 @@
       "source_repository": "https://github.com/deptrum/c3p-voxelmap",
       "author_source_status": "verified",
       "acquisition_url": null,
-      "notes": "notes/C3P-VoxelMap.md"
+      "notes": "notes/C3P-VoxelMap.md",
+      "arxiv_updated_on": "2024-10-10",
+      "publication_url": "https://doi.org/10.1109/IROS58592.2024.10801418"
     },
     {
       "algorithm": "Super-LIO / OctVox",
@@ -114,7 +127,9 @@
       "source_repository": "https://github.com/Liansheng-Wang/Super-LIO",
       "author_source_status": "verified",
       "acquisition_url": null,
-      "notes": "notes/Super-LIO.md"
+      "notes": "notes/Super-LIO.md",
+      "arxiv_updated_on": "2025-12-26",
+      "publication_url": "https://doi.org/10.1109/LRA.2026.3653372"
     },
     {
       "algorithm": "Hybrid-VoxelMap",
@@ -128,7 +143,8 @@
       "source_repository": "https://github.com/haiyang2022/Hybrid-VoxelMap",
       "author_source_status": "verified",
       "acquisition_url": null,
-      "notes": "notes/Hybrid-VoxelMap.md"
+      "notes": "notes/Hybrid-VoxelMap.md",
+      "publication_url": "https://doi.org/10.1109/LRA.2025.3632730"
     },
     {
       "algorithm": "R-VoxelMap",
@@ -142,7 +158,9 @@
       "source_repository": "https://github.com/NKU-MobFly-Robotics/R-VoxelMap",
       "author_source_status": "verified",
       "acquisition_url": null,
-      "notes": "notes/R-VoxelMap.md"
+      "notes": "notes/R-VoxelMap.md",
+      "arxiv_updated_on": "2026-01-18",
+      "publication_url": "https://doi.org/10.1109/LRA.2026.3653337"
     },
     {
       "algorithm": "BIEVR-LIO",
@@ -156,7 +174,16 @@
       "source_repository": "https://github.com/ethz-asl/BIEVR-LIO",
       "author_source_status": "verified",
       "acquisition_url": null,
-      "notes": "notes/BIEVR-LIO.md"
+      "notes": "notes/BIEVR-LIO.md",
+      "arxiv_updated_on": "2026-07-02",
+      "publication_url": "https://doi.org/10.15607/RSS.2026.XXII.049",
+      "published_pdf": {
+        "file": "published/BIEVR-LIO.pdf",
+        "pages": 11,
+        "bytes": 18444948,
+        "sha256": "244b5f152788794297571a21233bafc7c8635613d9d697eadaa488d0b15bba1c",
+        "acquisition_url": "https://www.roboticsproceedings.org/rss22/p049.pdf"
+      }
     },
     {
       "algorithm": "Surfel-LIO / hVox",
@@ -170,7 +197,9 @@
       "source_repository": "https://github.com/93won/lidar_inertial_odometry",
       "author_source_status": "verified",
       "acquisition_url": null,
-      "notes": "notes/Surfel-LIO.md"
+      "notes": "notes/Surfel-LIO.md",
+      "arxiv_updated_on": "2025-12-04",
+      "publication_url": null
     },
     {
       "algorithm": "LIO-GVM",
@@ -189,7 +218,9 @@
         "https://github.com/Ji1Xingyu/lio_gvm#project-update",
         "https://github.com/Ji1Xingyu/lio_gvm/issues/13"
       ],
-      "notes": "notes/LIO-GVM.md"
+      "notes": "notes/LIO-GVM.md",
+      "arxiv_updated_on": "2024-05-07",
+      "publication_url": "https://doi.org/10.1109/LRA.2024.3354616"
     },
     {
       "algorithm": "FR-LIO / RC-Vox",
@@ -203,7 +234,9 @@
       "source_repository": null,
       "author_source_status": "not_verified",
       "acquisition_url": null,
-      "notes": "notes/FR-LIO.md"
+      "notes": "notes/FR-LIO.md",
+      "arxiv_updated_on": "2023-07-20",
+      "publication_url": "https://doi.org/10.1109/TITS.2024.3391291"
     },
     {
       "algorithm": "SV-LIO",
@@ -217,7 +250,8 @@
       "source_repository": null,
       "author_source_status": "not_verified",
       "acquisition_url": null,
-      "notes": "notes/SV-LIO.md"
+      "notes": "notes/SV-LIO.md",
+      "publication_url": "https://doi.org/10.3390/electronics15081744"
     },
     {
       "algorithm": "i-Octree",
@@ -231,12 +265,14 @@
       "pages": 7,
       "bytes": 892382,
       "sha256": "0a3aa35b7aa9eb9f2fd04d70de86e64a71b6825481110e5e9666d4b931324daf",
-      "notes": "notes/i-Octree.md"
+      "notes": "notes/i-Octree.md",
+      "arxiv_updated_on": "2024-02-29",
+      "publication_url": "https://doi.org/10.1109/ICRA57147.2024.10611019"
     },
     {
       "algorithm": "iG-LIO / incremental VoxelMap",
       "file": "iG-LIO.pdf",
-      "version": "RA-L 2024 author early access",
+      "version": "RA-L 2024 accepted author manuscript",
       "paper_url": "https://doi.org/10.1109/LRA.2024.3349915",
       "source_repository": "https://github.com/zijiechenrobotics/ig_lio",
       "acquisition_url": "https://raw.githubusercontent.com/zijiechenrobotics/ig_lio/2d79259e3aaa5bbb10d6b13234398760bbacf8f5/ig_lio_early_access.pdf",
@@ -245,7 +281,8 @@
       "pages": 8,
       "bytes": 2957761,
       "sha256": "90ad0b49040f3e79996afeab8627643461847e9cc4d427b3324c5a8cc0c6abd2",
-      "notes": "notes/iG-LIO.md"
+      "notes": "notes/iG-LIO.md",
+      "publication_url": "https://doi.org/10.1109/LRA.2024.3349915"
     },
     {
       "algorithm": "IDW-LIO",
@@ -259,7 +296,9 @@
       "source_repository": "https://github.com/MichaelGou-cn/IDW-LIO",
       "author_source_status": "verified",
       "acquisition_url": "https://arxiv.org/pdf/2612.03804v1",
-      "notes": "notes/IDW-LIO.md"
+      "notes": "notes/IDW-LIO.md",
+      "arxiv_updated_on": "2026-12-02",
+      "publication_url": null
     },
     {
       "algorithm": "DALIO",
@@ -273,7 +312,9 @@
       "source_repository": "https://github.com/hku-mars/MultiMap",
       "author_source_status": "verified_map_module",
       "acquisition_url": "https://arxiv.org/pdf/2611.40511v2",
-      "notes": "notes/DALIO.md"
+      "notes": "notes/DALIO.md",
+      "arxiv_updated_on": "2026-12-02",
+      "publication_url": "https://doi.org/10.1109/TMECH.2026.3743676"
     },
     {
       "algorithm": "Pelorus",
@@ -287,8 +328,10 @@
       "source_repository": "https://github.com/uos/pelorus",
       "author_source_status": "verified",
       "acquisition_url": "https://arxiv.org/pdf/2611.22850v1",
-      "notes": "notes/Pelorus.md"
+      "notes": "notes/Pelorus.md",
+      "arxiv_updated_on": "2026-11-17",
+      "publication_url": null
     }
   ],
-  "verification_scope": "All local PDFs rehashed and page-counted; new source repositories and map-component eligibility reviewed on this date. Existing paper versions were retained, not all asserted as latest."
+  "verification_scope": "All 20 primary PDFs were verified by SHA-256 and page count. For the 16 arXiv PDFs, the first-page identifier matched the latest version from the unversioned arXiv record on checked_on. publication_url identifies a confirmed journal or proceedings entry; null means none was verified on that date. published_pdf records a separately archived publisher edition."
 }

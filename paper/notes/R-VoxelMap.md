@@ -1,6 +1,8 @@
 # R-VoxelMap
 
-论文：[R-VoxelMap.pdf](../R-VoxelMap.pdf)。标题为 *R-VoxelMap: Accurate Voxel Mapping with Recursive Plane Fitting for Online LiDAR Odometry*（arXiv:2601.12377）。
+*R-VoxelMap: Accurate Voxel Mapping with Recursive Plane Fitting for Online LiDAR Odometry*。本笔记的页码、公式和图表以 [arXiv v1，8 页](../R-VoxelMap.pdf)为准。截至 2026-12-08，[arXiv 版本记录](https://arxiv.org/abs/2601.12377)仅有 2026-01-18 发布的 v1，PDF 首页注明 2025 年 12 月录用的预印本。
+
+正式版于 2026-01-15 在线发表，编入 *IEEE Robotics and Automation Letters* 11(3)，2402–2409 页，DOI 为 [10.1109/LRA.2026.3653337](https://doi.org/10.1109/LRA.2026.3653337)。出版社摘要同样描述 RANSAC 分离离群点、沿八叉树递归再利用以及按平面内点分布判断有效性。本次取得出版社摘要与书目信息，正文差异待正式全文核对。[IEEE Xplore](https://ieeexplore.ieee.org/document/11352826/)
 
 ## 背景和相关研究
 
@@ -95,9 +97,9 @@ $$
 
 ## 实验流程和结果
 
-数据包括 KITTI、M2DGR、M3DGR 走廊、NTU VIRAL 和自采 AVIA；统一普通场景 `0.5 m + 3` 次迭代，退化走廊 `0.1 m + 5` 次，最大体素 3 m，最大八叉树层数 4，平台为 i9-13900HX、32 GB。
+数据包括 KITTI、M2DGR、M3DGR 走廊、NTU VIRAL 和自采 AVIA。普通场景采用 `0.5 m` 降采样和最多 3 次迭代，退化走廊采用 `0.1 m` 降采样和最多 5 次迭代。体素地图方法的最大体素边长分别为 `3 m` 和 `0.5 m`，最大八叉树层数均为 4。实验平台为 i9-13900HX、32 GB。
 
-KITTI ATE（Table II）：
+第 6 页 Table II 为 KITTI ATE，表中总平均按各序列帧数加权。
 
 | 方法 | 平均 ATE（m） | KITTI 00 | KITTI 01 | KITTI 02 |
 | --- | ---: | ---: | ---: | ---: |
@@ -112,7 +114,7 @@ M2DGR/NTU 的 `street01, street02, street03, street04, spms03` 上，完整方�
 
 KITTI 00 模块时间（Table VI）总计 R-VoxelMap `40.18 ms`，VoxelMap `44.25 ms`；R-VoxelMap 的额外 RANSAC 为 `4.19 ms`，但平面参数更新和 IEKF 分别为 `1.95/11.72 ms`，低于 VoxelMap 的 `2.34/16.46 ms`。5 个随机种子下 KITTI 00 ATE 为 `1.954 +/- 0.075 m`，时间 `40.21 +/- 0.03 ms`，说明随机性在该实验中可控。
 
-关键图表：第 1/3 页 Fig. 1/3 展示离群点、过分割和误合并的几何问题；第 4-5 页 Fig. 4 给出平面投影、二维连通簇和重拟合；第 7 页 Fig. 5 展示走廊和 AVIA 的地图对比。
+第 1、3 页的 Fig. 1、Fig. 3 展示离群点、过分割和误合并的几何问题。第 4 页 Fig. 4 给出平面投影、二维连通簇和重拟合。第 7 页 Fig. 5 展示走廊和 AVIA 的地图对比。
 
 ![R-VoxelMap 代表性实验结果页](assets/r-voxelmap-results.png)
 

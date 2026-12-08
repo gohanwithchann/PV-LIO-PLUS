@@ -6,6 +6,8 @@ Accurate Online LiDAR
 Odometry*。作者项目：[HKU-MARS/VoxelMap](https://github.com/hku-mars/VoxelMap)；本工作区也有 [VoxelMap
 实现](../../../../src/VoxelMap/include/voxel_map_util.hpp)。
 
+截至 2026-12-08，[arXiv 提交记录](https://arxiv.org/abs/2109.07082)的最新版本为 v5（2022-07-08）。正式发表在 *IEEE Robotics and Automation Letters* 7(3), 8518–8525, 2022，[DOI: 10.1109/LRA.2022.3187250](https://doi.org/10.1109/LRA.2022.3187250)。[VoxelMap++ 项目中的公开副本](https://github.com/uestc-icsp/VoxelMapPlus_Public/blob/fe73d5c233c688ecfb755d737b70df0097a17494/paper/Efficient_and_Probabilistic_Adaptive_Voxel_Mapping_for_Accurate_Online_LiDAR_Odometry.pdf)首页标为 IEEE 接收后的 PREPRINT，并非正式刊排版。以下页码和表号均指本地 arXiv v5。
+
 ## 问题与方法
 
 点云地图需要反复收集近邻、拟合局部平面；普通体素 NDT 则以三维 Gaussian 约束全部方向。VoxelMap

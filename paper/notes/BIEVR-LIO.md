@@ -1,6 +1,8 @@
 # BIEVR-LIO
 
-论文：[BIEVR-LIO.pdf](../BIEVR-LIO.pdf)。标题为 *BIEVR-LIO: Robust LiDAR-Inertial Odometry through Bump-Image-Enhanced Voxel Maps*（arXiv:2604.14421）。
+*BIEVR-LIO: Robust LiDAR-Inertial Odometry through Bump-Image-Enhanced Voxel Maps*。本地收录 [arXiv v2，12 页](../BIEVR-LIO.pdf) 和 [RSS 2026 正式版，11 页](../published/BIEVR-LIO.pdf)。截至 2026-12-08，[arXiv 版本记录](https://arxiv.org/abs/2604.14421)的最新版本为 2026-07-02 发布的 v2。会议 DOI 为 [10.15607/RSS.2026.XXII.049](https://doi.org/10.15607/RSS.2026.XXII.049)。[会议论文集](https://www.roboticsproceedings.org/rss22/p049.html) · [正式 PDF](https://www.roboticsproceedings.org/rss22/p049.pdf)
+
+两份全文前 11 页的正文、主要公式和实验表一致。arXiv v2 第 12 页另有参数分析（Table VIII）、运行时间消融（Fig. 8）和注册残差 Jacobian 推导（式 14–19）。其中 Table VIII 显示，当体素边长固定为 `0.5 m` 时，Shield1 上的地图引导采样采用 `0.05 m` 图像像素分辨率时 ATE 为 `0.256 m`，改用 `0.10 m` 或 `0.15 m` 时发散。
 
 ## 背景和相关研究
 
@@ -24,18 +26,18 @@ n \leftarrow n + n_{\mathrm{scan}} \\
 \end{aligned}
 $$
 
-符号说明：$p_{\mathrm{i}}$ 是扫描点，$n$ 是体素内点数，$s$ 和 $C$ 分别累计点坐标及其外积；$\mu$、$\Sigma$ 是由这些统计量得到的均值和协方差。
+符号说明：$p_{\mathrm{i}}$ 是本次扫描落入当前体素的点，$n_{\mathrm{scan}}$ 是本次加入的点数，$n$ 是累计点数，$s$ 和 $C$ 分别累计点坐标及其外积，$\mu$ 和 $\Sigma$ 分别为均值和协方差。分母 $n+1$ 见两版式 (2)，下文 PV-LIO-PLUS 移植实现采用的归一化为 $n-1$。
 
 对协方差做 PCA，最小特征值方向为主平面法向。将该平面作为局部图像平面，把每个点投影到 `(u,v)` 像素，并把沿法向的偏差存为高度 $I(u,v)$：
 
 $$
 \begin{aligned}
-C p_{\mathrm{i}} &= T_{\mathrm{C}}^{G} G p_{\mathrm{i}} \\
-u &= [C p_{\mathrm{i}}]_\times/r,  v = [C p_{\mathrm{i}}]_y/r,  z = [C p_{\mathrm{i}}]_z
+{}^{C}p_{\mathrm{i}} &= T_{CG}\,{}^{G}p_{\mathrm{i}} \\
+u &= [{}^{C}p_{\mathrm{i}}]_x/r, \quad v = [{}^{C}p_{\mathrm{i}}]_y/r, \quad z = [{}^{C}p_{\mathrm{i}}]_z
 \end{aligned}
 $$
 
-像素用距离相关权重递推：
+其中 $T_{CG}$ 把世界系点变到图像坐标系，$r$ 是图像像素分辨率，单位为米。像素用距离相关权重递推：
 
 $$
 \begin{aligned}
@@ -73,8 +75,8 @@ $$
 
 $$
 \begin{aligned}
-r_{\mathrm{i}}(\xi) &= [C p_{\mathrm{i}}(\xi)]_z - I(u_{\mathrm{i}}(\xi),v_{\mathrm{i}}(\xi)) \\
-C p_{\mathrm{i}}(\xi) &= T_{\mathrm{C}}^{G} T_{\mathrm{G}}^{I} \operatorname{Exp}(\xi) I p_{\mathrm{i}}
+r_{\mathrm{i}}(\xi) &= [{}^{C}p_{\mathrm{i}}(\xi)]_z - I(u_{\mathrm{i}}(\xi),v_{\mathrm{i}}(\xi)) \\
+{}^{C}p_{\mathrm{i}}(\xi) &= T_{CG} T_{GI} \operatorname{Exp}(\xi)\,{}^{I}p_{\mathrm{i}}
 \end{aligned}
 $$
 
@@ -83,12 +85,12 @@ $$
 $$
 \begin{aligned}
 \partial r_{\mathrm{i}}/\partial \xi \\
- &= \partial [C p_{\mathrm{i}}]_z/\partial \xi \\
+ &= \partial [{}^{C}p_{\mathrm{i}}]_z/\partial \xi \\
 - \partial I(u_{\mathrm{i}},v_{\mathrm{i}})/\partial \xi
 \end{aligned}
 $$
 
-第一项是传统点到平面的法向约束；第二项由图像梯度提供两个沿平面的约束。也就是说，同一高度图同时提供法向和切向几何信息，正是它可以在隧道小起伏中恢复纵向可观测性的原因。注册用带 Huber 损失的 Levenberg-Marquardt：
+第一项提供法向约束，第二项通过图像沿 $u,v$ 的梯度，让同一条标量残差也对平面内运动敏感。当高度图局部有足够起伏时，这些梯度可帮助约束隧道纵向运动。注册用带 Huber 损失的 Levenberg-Marquardt：
 
 $$
 \begin{aligned}
@@ -119,12 +121,13 @@ Newer College 结果（Table II，ATE RMSE m / 10 m 相对误差 %）：
 
 ENWIDE（Table III）中，BIEVR-LIO 在 8 个序列均完成；例如 IntersectionS `0.231/0.7`、FieldS `0.159/0.3`、KatzenseeD `0.243/0.6`。在 GEODE（Table IV）最困难的 Shield1/4/5 上仍为 `0.256/2.1`、`0.275/2.4`、`0.146/1.3 m/%`，而多数基线发散；Tunneling2 为 `0.096/1.2`。
 
-消融（Table VII）最能说明“地图细节 + 正确 Jacobian + 采样”三者缺一不可：
+Table VII 消融对比了地图表示、是否使用图像梯度及采样策略。HR 是全局细采样，RD 是随机双分辨率采样，ID 是 MID 引导的双分辨率采样。表中 ATE 单位为米。
 
 | 配置 | Shield1 ATE | FieldS ATE | Cloister ATE |
 | --- | ---: | ---: | ---: |
-| 仅 voxel 主平面 | 发散 | 0.051 | 0.058 |
-| BIEVR，不用图像梯度 | 0.170 | 0.058 | 0.059 |
+| 仅体素主平面 + HR | 发散 | 0.192 | 0.051 |
+| BIEVR + HR，关闭图像梯度 | 发散 | 0.170 | 0.058 |
+| BIEVR + 图像梯度 + HR | 0.401 | 0.163 | 0.059 |
 | BIEVR + 图像梯度 + 随机双分辨率 | 0.604 | 0.218 | 0.113 |
 | BIEVR + 图像梯度 + MID 采样 | **0.256** | **0.159** | **0.053** |
 

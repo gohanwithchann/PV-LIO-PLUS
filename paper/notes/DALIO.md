@@ -1,6 +1,6 @@
 # DALIO / MultiMap
 
-论文：[DALIO.pdf](../DALIO.pdf)，[arXiv:2611.40511v2](https://arxiv.org/abs/2611.40511v2)，*DALIO: Degeneracy-Aware, Efficient LiDAR-Inertial Odometry with Adaptive Multi-Resolution Mapping*，2026-12-02 版本。下文的页码、图表和公式编号对应这一版本。
+论文：[DALIO.pdf](../DALIO.pdf) 为 [arXiv:2611.40511v2](https://arxiv.org/abs/2611.40511v2)，*DALIO: Degeneracy-Aware, Efficient LiDAR-Inertial Odometry with Adaptive Multi-Resolution Mapping*，2026-12-02，12 页。下文页码、图表和公式编号对应此预印本。正式版发表于 *IEEE/ASME Transactions on Mechatronics*，Early Access，2026-11-02，pp. 1–12，题名中的 `Multi-Resolution` 写为 `Multiresolution`，见 [IEEE 出版记录](https://doi.org/10.1109/TMECH.2026.3743676)。[作者站录用稿](https://haodazhu.com/projects/dalio/media/paper.pdf)与 v2 抽核的摘要、Algorithm 1 阈值和 Table II 的 nclt1 数值一致；IEEE 正式版全文本次未能访问，不能认定全文相同。（2026-12-08 核对）
 
 作者将计算量集中在当前定位确实需要的地方：退化感知批次选择减少配准点数，弱方向抑制限制退化时的 LiDAR 更新，MultiMap 在不同区域保留不同分辨率的地图点。这三项可以分别分析；完整系统的实验收益不能全部归因于地图（p. 3，Fig. 2）。
 

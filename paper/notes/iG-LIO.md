@@ -6,6 +6,8 @@ GICP-based Tightly
 Coupled LiDAR-Inertial
 Odometry*。作者项目：[zijiechenrobotics/ig_lio](https://github.com/zijiechenrobotics/ig_lio)；作者固定提交为 `2d79259e3aaa5bbb10d6b13234398760bbacf8f5`。当前完整 `src/ig_lio` checkout 已缺失；本包基于固定作者源码重实现地图核心于 [`include/map_manager/native/ig_lio`](../../include/map_manager/native/ig_lio)，不是逐字节导入整个上游包。适配和来源见 [`SOURCE.md`](../../include/map_manager/native/ig_lio/SOURCE.md) 与 [`UPSTREAM_MANIFEST.json`](../../include/map_manager/native/ig_lio/UPSTREAM_MANIFEST.json)。
 
+**版本核对（2026-12-08）**　本地 PDF 首页注明 2024 年 1 月录用，沿用作者稿第 1–8 页。IEEE 于 2024 年 1 月 4 日在线发表，编入 *IEEE Robotics and Automation Letters* 9(2)，正式页码 1883–1890。下文的页码与图表引用均以本地作者稿为准。 [IEEE 正式记录](https://doi.org/10.1109/LRA.2024.3349915)
+
 ## 问题与完整系统
 
 iG-LIO 在紧耦合 LiDAR-IMU 估计中使用 Generalized ICP，以 LiDAR

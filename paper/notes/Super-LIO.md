@@ -1,6 +1,8 @@
 # Super-LIO
 
-论文：[Super-LIO.pdf](../Super-LIO.pdf)。标题为 *Super-LIO: A Robust and Efficient LiDAR-Inertial Odometry System with a Compact Mapping Strategy*。
+*Super-LIO: A Robust and Efficient LiDAR-Inertial Odometry System with a Compact Mapping Strategy*。本笔记的页码、公式和图表以 [arXiv v2，8 页](../Super-LIO.pdf)为准。截至 2026-12-08，[arXiv 版本记录](https://arxiv.org/abs/2509.05723)的最新版本为 2025-12-26 发布的 v2。
+
+正式版于 2026-01-14 在线发表，编入 *IEEE Robotics and Automation Letters* 11(3)，2666–2673 页，DOI 为 [10.1109/LRA.2026.3653372](https://doi.org/10.1109/LRA.2026.3653372)。出版社摘要将每个 OctVox 父体素的容量表述为最多八个子体素代表点，保留了 HKNN 和实验结论。本次取得出版社摘要与书目信息，正文差异待正式全文核对。[IEEE Xplore](https://ieeexplore.ieee.org/document/11347459/)
 
 ## 背景和相关研究
 
@@ -93,7 +95,7 @@ $$
 1. 用先验位姿把点变到世界系，得到父体素和子体素索引。
 2. 按 $T$ 从近到远访问候选子体素。
 3. 用有界 max-heap 保留当前 K 个最近代表点。
-4. 若 heap 已满且当前最远距离小于下一组的几何下界，则提前终止。由于未访问子体素不可能产生更近点，结果仍是精确 Top-K。
+4. 若 heap 已满且当前最远距离小于下一组的几何下界，则提前终止。由于未访问组中的候选代表点不可能更近，在论文给定的搜索半径和候选集合内仍可返回精确 Top-K。
 
 ## 实验流程和结果
 
@@ -110,14 +112,14 @@ $$
 | Faster-LIO | 0.834 |
 | iG-LIO | 0.934 |
 
-每帧平均时间（ms）：
+第 6 页 Table II/III 给出按序列组平均的每帧时间（ms）：
 
 | 平台 | Super-LIO | Super-LIO* | FAST-LIO2 | Faster-LIO |
 | --- | ---: | ---: | ---: | ---: |
 | x86 | **2.99** | 3.49 | 10.90 | 8.80 |
 | ARM | **10.47** | 11.66 | 41.34 | 22.53 |
 
-论文报告 Super-LIO 相对 FAST-LIO2 的速度提升约为 x86 `3.7x`、ARM `4.2x`。NCLT1 是约 `7.58 km/110 min` 的长序列；Fig. 8 显示 OctVox 的内存曲线更低且平滑。Fig. 6/7 把总时间拆为去畸变、降采样、状态更新和地图更新，并对比 OctVox、iVox、ikd-Tree；主要收益来自状态更新阶段的 KNN 和访存。
+第 1 页 Fig. 1 标注 FAST-LIO2 的平均耗时约为 Super-LIO 的 x86 `3.7x`、ARM `4.2x`。按 Table II/III 的 `Avg` 行计算，耗时比分别为 `10.90/2.99 ≈ 3.65` 和 `41.34/10.47 ≈ 3.95`。第 7 页 Fig. 6 将总耗时分为去畸变、降采样、状态更新和地图更新，Fig. 7 比较同一流程替换 OctVox、iVox、ikd-Tree 后的状态更新时间。Fig. 8 中，约 `7.58 km/110 min` 的 NCLT1 长序列上 OctVox 的地图内存曲线更低且平滑。
 
 ![Super-LIO 代表性实验结果页](assets/super-lio-results.png)
 

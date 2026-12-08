@@ -1,6 +1,8 @@
 # Pelorus：固定容量的多分辨率局部地图
 
-Charlotte Sieh 和 Mario Porrmann 的 *Pelorus: Resource-Aware Lidar-Inertial Odometry* 于 2026-11-17 首次提交 arXiv。它用每层独立的容量预算、按观测支持度淘汰体素以及按几何一致性融合新扫描，控制局部地图随运行时间占用的空间。PV-LIO-PLUS 将这项此前遗漏的工作补录为第一类地图候选。当前证据为论文和作者 CPU 源码的静态核对，构建、接入与回放待验。[论文 PDF](../Pelorus.pdf) · [arXiv v1](https://arxiv.org/abs/2611.22850v1) · [作者源码快照](https://github.com/uos/pelorus/tree/a80cadf5786853539defc8c4056e6c4bd1380dd8)
+Charlotte Sieh 和 Mario Porrmann 的 *Pelorus: Resource-Aware Lidar-Inertial Odometry* 于 2026-11-17 首次提交 arXiv。[本地 PDF](../Pelorus.pdf) 为 [arXiv:2611.22850v1](https://arxiv.org/abs/2611.22850v1)，8 页；下文页码按此版计算。截至 2026-12-08 未查到正式发表记录，[作者仓库](https://github.com/uos/pelorus#citation)称论文正在 IEEE RA-L 审稿。
+
+它用每层独立的容量预算、按观测支持度淘汰体素以及按几何一致性融合新扫描，控制局部地图随运行时间占用的空间。PV-LIO-PLUS 将这项此前遗漏的工作补录为第一类地图候选。当前证据为论文和作者 CPU 源码的静态核对，构建、接入与回放待验。[作者源码快照](https://github.com/uos/pelorus/tree/a80cadf5786853539defc8c4056e6c4bd1380dd8)
 
 ## 地图写入与淘汰
 

@@ -1,6 +1,8 @@
 # Surfel-LIO
 
-论文：[Surfel-LIO.pdf](../Surfel-LIO.pdf)。标题为 *Surfel-LIO: Fast LiDAR-Inertial Odometry with Pre-computed Surfels and Hierarchical Z-order Voxel Hashing*。
+*Surfel-LIO: Fast LiDAR-Inertial Odometry with Pre-computed Surfels and Hierarchical Z-order Voxel Hashing*。本笔记的页码、公式和图表以 [arXiv v2，8 页](../Surfel-LIO.pdf)为准。截至 2026-12-08，[arXiv 版本记录](https://arxiv.org/abs/2512.03397)的最新版本为 2025-12-04 发布的 v2，尚未查到对应期刊或会议正式发表记录。
+
+GitHub 的[作者稿](https://github.com/93won/lidar_inertial_odometry/blob/2cbfad923583b44d04d3ab078888bd9fe55450db/Manuscript.pdf)为 2025-12-03 的 8 页版本，逐页提取的正文与 [arXiv v1](https://arxiv.org/abs/2512.03397v1)一致。其 Table II 已列出 FAST-LIO2 的地图更新时间为 `0.34 ms/帧`，第 6 页正文却将三种方法都写成约 `0.03 ms/帧`。arXiv v2 修正了该段正文，说明 FAST-LIO2 约 `0.34 ms/帧`，Faster-LIO 与 Surfel-LIO 均约 `0.03 ms/帧`。Table II、III 数值一致。
 
 ## 背景和相关研究
 
@@ -51,11 +53,11 @@ $\rho < \rho_{\min}$ 的 surfel 不参与匹配。新点改变 L0 后只把对�
 
 $$
 \begin{aligned}
-M(kx,ky,kz) &= \sum_{i=0}^{20} (x_{\mathrm{i}} 4^{i} + y_{\mathrm{i}} 2 4^{i} + z_{\mathrm{i}} 4 4^{i})
+M(k_x,k_y,k_z) &= \sum_{i=0}^{20} \left(x_i 2^{3i} + y_i 2^{3i+1} + z_i 2^{3i+2}\right)
 \end{aligned}
 $$
 
-符号说明：$(k_x,k_y,k_z)$ 是整数体素坐标，$x_i,y_i,z_i$ 是各轴的第 $i$ 个二进制位；$M$ 将这些位交错编码为 Morton 键。
+符号说明：$(k_x,k_y,k_z)$ 是整数体素坐标，$x_i,y_i,z_i$ 是各轴的第 $i$ 个二进制位。三轴每组占三位。上式按论文 Fig. 2 和作者的位交错实现写出。论文第 5 页式 (6) 印为 $4^i$，会令相邻组的位权重叠，例如 $z_0$ 与 $x_1$ 的权重都是 4。[作者源码](https://github.com/93won/lidar_inertial_odometry/blob/2cbfad923583b44d04d3ab078888bd9fe55450db/src/core/VoxelMap.h#L65-L95)
 
 最多 21 位/轴。Z-order 让扫描中空间相近的连续点更可能访问相近 key，改善缓存；Robin Hood open addressing 减少冲突探测长度。查询过程只需量化坐标、计算 Morton code、哈希表读取 L1 surfel，不需要运行时邻域枚举或 PCA。
 

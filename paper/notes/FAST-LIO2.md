@@ -4,6 +4,8 @@
 Odometry*。作者项目：[hku-mars/FAST_LIO](https://github.com/hku-mars/FAST_LIO)；地图数据结构论文见 [ikd-Tree
 笔记](ikd-Tree.md)。
 
+截至 2026-12-08，[arXiv 提交记录](https://arxiv.org/abs/2107.06829)只有 v1（2021-07-14）。正式发表在 *IEEE Transactions on Robotics* 38(4), 2053–2073, 2022，[DOI: 10.1109/TRO.2022.3141876](https://doi.org/10.1109/TRO.2022.3141876)。[作者项目中的 PDF](https://github.com/hku-mars/FAST_LIO/blob/7cc4175de6f8ba2edf34bab02a42195b141027e9/doc/Fast_LIO_2.pdf)与本地 19 页 arXiv v1 提取文本除首页 arXiv 标识外一致；这不足以证明它与 21 页刊版相同。以下页码和表号均指本地 arXiv v1。
+
 ## 问题与方法
 
 FAST-LIO2 将扫描中原始 LiDAR 点直接用于 scan-to-map 配准，避免依赖手工边缘/平面特征提取；紧耦合迭代 Kalman filter 仍负责 IMU

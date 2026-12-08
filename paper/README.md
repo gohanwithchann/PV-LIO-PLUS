@@ -1,8 +1,12 @@
 # 论文与官方源码资料
 
-论文与源码资料核验日期：2026-11-14；12 月新增条目核验日期：2026-12-08。本目录收录 20 篇论文，覆盖主 README 的算法清单，并补充 FAST-LIO 和 ikd-Tree 原始论文。
+截至 2026-12-08，本目录收录 20 篇论文。16 份 arXiv PDF 的首页编号和版本均与 arXiv 当日最新记录一致，其中 12 篇另有正式出版记录。其余四份主档中，Faster-LIO、Hybrid-VoxelMap、SV-LIO 已是正式排版，iG-LIO 为作者提供的录用稿，已核对期刊卷期。下表同时提供所读版次和正式出版入口。 [版本、页数和 SHA-256 清单](catalog.json)
 
-2026-11-14 的资料整理核验了本地 PDF 的页数与 SHA-256，并收录 i-Octree 和 iG-LIO 的作者论文及对应源码快照。已有论文版本继续固定在表列版本，不代表全部都核查为最新版本。2026-11-16 更新的集成范围是：主路线比较共同框架中具备新或实质改进地图数据结构的候选及其对应观测；仅改变残差、采样、查询算法或估计流程不构成结构准入。严格统一观测是可选消融；完整上游系统作为独立端到端基线。当前资格证据和实施条件见[地图与观测范围审查](notes/MAP_BACKEND_SCOPE_REVIEW.md)、[笔记索引](notes/README.md)和[集成计划](../PLAN.md)。
+BIEVR-LIO 同时归档 12 页的 arXiv v2 和 11 页的 RSS 论文集版。其他论文的本地页码随表中 PDF，各篇笔记标注核实到的改动和对应版本。
+
+后续更新预印本时，先查不带版本号的 arXiv 页面，再用 PDF 首页核对版次。有新版时，记录下载地址、版本日期、页数和 SHA-256，并同步修订笔记中受影响的公式、图表和实验结论。正式出版信息单列，以便区分笔记引用的版次。
+
+2026-11-16 更新的集成范围是：主路线比较共同框架中具备新或实质改进地图数据结构的候选及其对应观测；仅改变残差、采样、查询算法或估计流程不构成结构准入。严格统一观测是可选消融；完整上游系统作为独立端到端基线。当前资格证据和实施条件见[地图与观测范围审查](notes/MAP_BACKEND_SCOPE_REVIEW.md)、[笔记索引](notes/README.md)和[集成计划](../PLAN.md)。
 
 表中的源码链接指向作者项目，不表示该算法已接入 PV-LIO-PLUS，也不表示已在本机完成编译或数据集复现。源码已收集、上游构建、框架集成和数据集精度复现是不同状态；本地路径、作者提交和构建证据见[源码清单](../doc/workspace/SOURCE_MANIFEST.json)与[构建报告](../doc/workspace/BUILD_REPORT.md)。未确认官方源码的项目保留论文入口，不以同名项目、相关算法或独立重实现替代；“本地未确认”不表示远程不存在。PDF 的具体版本、页数及 SHA-256 记录在 [catalog.json](catalog.json)。
 
@@ -10,31 +14,31 @@
 
 下表汇总 20 篇本地论文对应的方法、固定版本和作者源码入口，包含已集成地图、当前候选、论文储备及框架来源；它是资料索引，不单独代表当前实施状态。合格地图和论文储备分别列在[笔记索引](notes/README.md)。
 
-| 方法 | 本地论文 / 版本 | 作者论文或出版社入口 | 官方源码 |
+| 方法 | 本地论文 / 版本 | 预印本与正式出版记录 | 官方源码 |
 | --- | --- | --- | --- |
 | PV-LIO | 上游 README 未提供独立论文链接；相关基础论文见 VoxelMap、FAST-LIO | [项目说明](https://github.com/HViktorTsoi/PV-LIO) | [PV-LIO](https://github.com/HViktorTsoi/PV-LIO) |
-| VoxelMap | [PDF](VoxelMap.pdf)，arXiv v5，8 页 | [2109.07082v5](https://arxiv.org/abs/2109.07082v5) | [VoxelMap](https://github.com/hku-mars/VoxelMap) |
-| VoxelMap++ | [PDF](VoxelMap++.pdf)，arXiv v1，8 页 | [2308.02799v1](https://arxiv.org/abs/2308.02799v1) | [VoxelMapPlus_Public](https://github.com/uestc-icsp/VoxelMapPlus_Public) |
-| FAST-LIO | [PDF](FAST-LIO.pdf)，arXiv v3，8 页 | [2010.08196v3](https://arxiv.org/abs/2010.08196v3) | [FAST_LIO](https://github.com/hku-mars/FAST_LIO)，当前主分支为 FAST-LIO2 |
-| FAST-LIO2 | [PDF](FAST-LIO2.pdf)，arXiv v1，19 页 | [2107.06829v1](https://arxiv.org/abs/2107.06829v1) | [FAST_LIO](https://github.com/hku-mars/FAST_LIO) |
-| ikd-Tree | [PDF](ikd-Tree.pdf)，arXiv v1，8 页 | [2102.10808v1](https://arxiv.org/abs/2102.10808v1) | [ikd-Tree](https://github.com/hku-mars/ikd-Tree)；也是 FAST-LIO2 的内部地图 |
+| VoxelMap | [PDF](VoxelMap.pdf)，arXiv v5，8 页 | [2109.07082v5](https://arxiv.org/abs/2109.07082v5) · [RA-L 2022](https://doi.org/10.1109/LRA.2022.3187250) | [VoxelMap](https://github.com/hku-mars/VoxelMap) |
+| VoxelMap++ | [PDF](VoxelMap++.pdf)，arXiv v1，8 页 | [2308.02799v1](https://arxiv.org/abs/2308.02799v1) · [RA-L 2024](https://doi.org/10.1109/LRA.2023.3333736) | [VoxelMapPlus_Public](https://github.com/uestc-icsp/VoxelMapPlus_Public) |
+| FAST-LIO | [PDF](FAST-LIO.pdf)，arXiv v3，8 页 | [2010.08196v3](https://arxiv.org/abs/2010.08196v3) · [RA-L 2021](https://doi.org/10.1109/LRA.2021.3064227) | [FAST_LIO](https://github.com/hku-mars/FAST_LIO)，当前主分支为 FAST-LIO2 |
+| FAST-LIO2 | [PDF](FAST-LIO2.pdf)，arXiv v1，19 页 | [2107.06829v1](https://arxiv.org/abs/2107.06829v1) · [T-RO 2022](https://doi.org/10.1109/TRO.2022.3141876) | [FAST_LIO](https://github.com/hku-mars/FAST_LIO) |
+| ikd-Tree | [PDF](ikd-Tree.pdf)，arXiv v1，8 页 | [2102.10808v1](https://arxiv.org/abs/2102.10808v1) · 暂未查到正式出版记录 | [ikd-Tree](https://github.com/hku-mars/ikd-Tree)；也是 FAST-LIO2 的内部地图 |
 | Faster-LIO / iVox | [PDF](Faster-LIO.pdf)，IEEE RA-L 2022，8 页 | [10.1109/LRA.2022.3152830](https://doi.org/10.1109/LRA.2022.3152830) | [faster-lio](https://github.com/gaoxiang12/faster-lio)；PDF 来自该作者仓库的 `doc/faster-lio.pdf` |
-| C3P-VoxelMap | [PDF](C3P-VoxelMap.pdf)，arXiv v2，8 页 | [2406.01195v2](https://arxiv.org/abs/2406.01195v2) | [c3p-voxelmap](https://github.com/deptrum/c3p-voxelmap) |
-| Super-LIO / OctVox | [PDF](Super-LIO.pdf)，arXiv v2，8 页 | [2509.05723v2](https://arxiv.org/abs/2509.05723v2) | [Super-LIO，ROS1 分支](https://github.com/Liansheng-Wang/Super-LIO/tree/ros1) |
+| C3P-VoxelMap | [PDF](C3P-VoxelMap.pdf)，arXiv v2，8 页 | [2406.01195v2](https://arxiv.org/abs/2406.01195v2) · [IROS 2024](https://doi.org/10.1109/IROS58592.2024.10801418) | [c3p-voxelmap](https://github.com/deptrum/c3p-voxelmap) |
+| Super-LIO / OctVox | [PDF](Super-LIO.pdf)，arXiv v2，8 页 | [2509.05723v2](https://arxiv.org/abs/2509.05723v2) · [RA-L 2026](https://doi.org/10.1109/LRA.2026.3653372) | [Super-LIO，ROS1 分支](https://github.com/Liansheng-Wang/Super-LIO/tree/ros1) |
 | Hybrid-VoxelMap | [PDF](Hybrid-VoxelMap.pdf)，IEEE RA-L 正式版，8 页 | [10.1109/LRA.2025.3632730](https://doi.org/10.1109/LRA.2025.3632730) | [Hybrid-VoxelMap](https://github.com/haiyang2022/Hybrid-VoxelMap) |
-| R-VoxelMap | [PDF](R-VoxelMap.pdf)，arXiv v1，8 页 | [2601.12377v1](https://arxiv.org/abs/2601.12377v1) | [R-VoxelMap](https://github.com/NKU-MobFly-Robotics/R-VoxelMap) |
-| BIEVR-LIO | [PDF](BIEVR-LIO.pdf)，arXiv v2，12 页 | [2604.14421v2](https://arxiv.org/abs/2604.14421v2) | [BIEVR-LIO](https://github.com/ethz-asl/BIEVR-LIO) |
-| Surfel-LIO / hVox | [PDF](Surfel-LIO.pdf)，arXiv v2，8 页 | [2512.03397v2](https://arxiv.org/abs/2512.03397v2) | [lidar_inertial_odometry](https://github.com/93won/lidar_inertial_odometry) |
-| LIO-GVM | [PDF](LIO-GVM.pdf)，arXiv v3，8 页 | [2306.17436v3](https://arxiv.org/abs/2306.17436v3) | [lio_gvm](https://github.com/Ji1Xingyu/lio_gvm)，上游发布缺少编译必需的定制头文件 |
-| FR-LIO / RC-Vox | [PDF](FR-LIO.pdf)，arXiv v3，8 页 | [2302.04031v3](https://arxiv.org/abs/2302.04031v3) | 本地收集记录未确认作者官方源码；RC-Vox 是论文中的地图结构 |
+| R-VoxelMap | [PDF](R-VoxelMap.pdf)，arXiv v1，8 页 | [2601.12377v1](https://arxiv.org/abs/2601.12377v1) · [RA-L 2026](https://doi.org/10.1109/LRA.2026.3653337) | [R-VoxelMap](https://github.com/NKU-MobFly-Robotics/R-VoxelMap) |
+| BIEVR-LIO | [PDF](BIEVR-LIO.pdf)，arXiv v2，12 页 | [2604.14421v2](https://arxiv.org/abs/2604.14421v2) · [RSS 2026](https://doi.org/10.15607/RSS.2026.XXII.049) · [会议版 PDF](published/BIEVR-LIO.pdf) | [BIEVR-LIO](https://github.com/ethz-asl/BIEVR-LIO) |
+| Surfel-LIO / hVox | [PDF](Surfel-LIO.pdf)，arXiv v2，8 页 | [2512.03397v2](https://arxiv.org/abs/2512.03397v2) · 暂未查到正式出版记录 | [lidar_inertial_odometry](https://github.com/93won/lidar_inertial_odometry) |
+| LIO-GVM | [PDF](LIO-GVM.pdf)，arXiv v3，8 页 | [2306.17436v3](https://arxiv.org/abs/2306.17436v3) · [RA-L 2024](https://doi.org/10.1109/LRA.2024.3354616) | [lio_gvm](https://github.com/Ji1Xingyu/lio_gvm)，上游发布缺少编译必需的定制头文件 |
+| FR-LIO / RC-Vox | [PDF](FR-LIO.pdf)，arXiv v3，8 页 | [2302.04031v3](https://arxiv.org/abs/2302.04031v3) · [T-ITS 2024](https://doi.org/10.1109/TITS.2024.3391291) | 本地收集记录未确认作者官方源码；RC-Vox 是论文中的地图结构 |
 | SV-LIO | [PDF](SV-LIO.pdf)，Electronics 2026 正式版，22 页 | [10.3390/electronics15081744](https://doi.org/10.3390/electronics15081744) | 本地收集记录未确认作者官方源码 |
-| i-Octree | [PDF](i-Octree.pdf)，arXiv v2，7 页 | [2309.08315v2](https://arxiv.org/abs/2309.08315v2) | [i-octree](https://github.com/zhujun3753/i-octree)；已按结构保真方式适配到 `i_octree`，不是未修改上游性能复现 |
-| iG-LIO / incremental VoxelMap | [PDF](iG-LIO.pdf)，RA-L 2024 作者 early access，8 页 | [10.1109/LRA.2024.3349915](https://doi.org/10.1109/LRA.2024.3349915) | [ig_lio](https://github.com/zijiechenrobotics/ig_lio)，固定作者提交 `2d79259e`；原完整 `src/ig_lio` checkout 当前缺失，本地地图核心是基于固定源文件的安全重实现，并接入 `ig_lio_plane` 点面变体；作者 GICP 仍独立待设计；旧构建记录不代表当前完整包可用 |
-| IDW-LIO | [PDF](IDW-LIO.pdf)，arXiv 2612.03804v1，10 页 | [2612.03804v1](https://arxiv.org/abs/2612.03804v1) | [作者源码](https://github.com/MichaelGou-cn/IDW-LIO/tree/d64eaa9ff8a753a38bad811a9e720428d0835e60) · [笔记](notes/IDW-LIO.md) |
-| DALIO | [PDF](DALIO.pdf)，arXiv 2611.40511v2，12 页 | [2611.40511v2](https://arxiv.org/abs/2611.40511v2) | [作者地图模块](https://github.com/hku-mars/MultiMap/tree/159c96962328aeedd32a69ed28690802a7763402) · [笔记](notes/DALIO.md) |
-| Pelorus | [PDF](Pelorus.pdf)，arXiv 2611.22850v1，8 页 | [2611.22850v1](https://arxiv.org/abs/2611.22850v1) | [作者源码](https://github.com/uos/pelorus/tree/a80cadf5786853539defc8c4056e6c4bd1380dd8) · [笔记](notes/Pelorus.md) |
+| i-Octree | [PDF](i-Octree.pdf)，arXiv v2，7 页 | [2309.08315v2](https://arxiv.org/abs/2309.08315v2) · [ICRA 2024](https://doi.org/10.1109/ICRA57147.2024.10611019) | [i-octree](https://github.com/zhujun3753/i-octree)；已按结构保真方式适配到 `i_octree`，不是未修改上游性能复现 |
+| iG-LIO / incremental VoxelMap | [PDF](iG-LIO.pdf)，RA-L 2024 作者录用稿，8 页 | [10.1109/LRA.2024.3349915](https://doi.org/10.1109/LRA.2024.3349915) | [ig_lio](https://github.com/zijiechenrobotics/ig_lio)，固定作者提交 `2d79259e`；原完整 `src/ig_lio` checkout 当前缺失，本地地图核心是基于固定源文件的安全重实现，并接入 `ig_lio_plane` 点面变体；作者 GICP 仍独立待设计；旧构建记录不代表当前完整包可用 |
+| IDW-LIO | [PDF](IDW-LIO.pdf)，arXiv 2612.03804v1，10 页 | [2612.03804v1](https://arxiv.org/abs/2612.03804v1) · 暂未查到正式出版记录 | [作者源码](https://github.com/MichaelGou-cn/IDW-LIO/tree/d64eaa9ff8a753a38bad811a9e720428d0835e60) · [笔记](notes/IDW-LIO.md) |
+| DALIO | [PDF](DALIO.pdf)，arXiv 2611.40511v2，12 页 | [2611.40511v2](https://arxiv.org/abs/2611.40511v2) · [TMECH Early Access](https://doi.org/10.1109/TMECH.2026.3743676) | [作者地图模块](https://github.com/hku-mars/MultiMap/tree/159c96962328aeedd32a69ed28690802a7763402) · [笔记](notes/DALIO.md) |
+| Pelorus | [PDF](Pelorus.pdf)，arXiv 2611.22850v1，8 页 | [2611.22850v1](https://arxiv.org/abs/2611.22850v1) · 暂未查到正式出版记录 | [作者源码](https://github.com/uos/pelorus/tree/a80cadf5786853539defc8c4056e6c4bd1380dd8) · [笔记](notes/Pelorus.md) |
 
-其余既有专题笔记入口见 [notes/README.md](notes/README.md)。20 篇论文的独立笔记及版本差异整理均已补齐；笔记中的结果属于作者报告，不是本工作空间的数据回放结果。
+其余既有专题笔记入口见 [notes/README.md](notes/README.md)。20 篇论文均有独立笔记，论文中的实验结果来自作者报告。
 
 ## 本项目的集成与复现状态
 

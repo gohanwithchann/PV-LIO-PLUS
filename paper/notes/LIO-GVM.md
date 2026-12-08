@@ -1,6 +1,6 @@
 # LIO-GVM
 
-论文：[LIO-GVM.pdf](../LIO-GVM.pdf)。标题为 *LIO-GVM: An Accurate, Tightly-Coupled Lidar-Inertial Odometry with Gaussian Voxel Map*。
+论文：[LIO-GVM.pdf](../LIO-GVM.pdf) 是 [arXiv:2306.17436v3](https://arxiv.org/abs/2306.17436v3)，2024-05-07，8 页；下文页码和图表按此预印本计算。正式版发表于 *IEEE Robotics and Automation Letters* 9(3):2200–2207，2024-01-16 在线发表，见 [IEEE 出版记录](https://doi.org/10.1109/LRA.2024.3354616)。v3 晚于期刊在线发表日期，但本地文件仍标为预印本；出版记录的摘要与本地稿在核心方法上相符，正式版全文本次未能访问，不能据此认定全文相同。（2026-12-08 核对）
 
 ## 背景和相关研究
 
@@ -55,7 +55,7 @@ $$
 
 符号说明：$s_{j,i}$ 衡量源分布 $j$ 与目标分布 $i$ 的相似程度，$C_j,C_i$ 是它们的协方差，$\det$ 表示行列式；$s_t$ 是筛选阈值。
 
-$s$ 越大表示协方差形状越接近。查询源均值所在体素及其 7 邻域，只保留 $s \ge s_{\mathrm{t}}$ 的候选；噪声越大时阈值应放宽。
+$s$ 越大表示协方差形状越接近。查询源均值所在体素的 7 邻域（中心体素及其 6 个面相邻体素），只保留 $s \ge s_{\mathrm{t}}$ 的候选；噪声越大时阈值应放宽。
 
 ### 3) 相似度加权的分布到分布残差
 
@@ -69,9 +69,9 @@ J &= \sum_j s_{\mathrm{j}}^{2} (\mu_{\mathrm{hat,j}} - \mu_{\mathrm{i}})^\top \\
 \end{aligned}
 $$
 
-符号说明：$J$ 是所有匹配项的加权代价，$\mu_{hat,j}-\mu_i$ 是两分布均值差，$s_j$ 是相似度，$\alpha I$ 用于稳定求逆；$D_j$ 是合并协方差逆平方根，$z_j$ 是白化并加权后的向量残差。
+符号说明：$J$ 是所有匹配项的加权代价，$\mu_{hat,j}-\mu_i$ 是两分布均值差，$s_j$ 是相似度，$\alpha I$ 用于稳定求逆；$D_j$ 由合并协方差与观测噪声构造，$z_j$ 是加权后的向量残差。
 
-令 $D_{\mathrm{j}}=(C_{\mathrm{hat}}_j+C_{\mathrm{i}}+\alpha I)^(-1/2)$，单个向量残差为
+在单位观测噪声且忽略论文附录中特征值归一化和截断时，可取 $D_{\mathrm{j}}=(C_{\mathrm{hat}}_j+C_{\mathrm{i}}+\alpha I)^{-1/2}$；论文附录使用 $D_j=Q_jU_j$，并结合观测噪声构造残差。单个向量残差为
 
 $$
 \begin{aligned}
@@ -83,11 +83,11 @@ $$
 
 $$
 \begin{aligned}
-H_{\mathrm{j}} &= [-s_{\mathrm{j}} D_{\mathrm{j}} [I, q_{\mathrm{j}}]_\times,  s_{\mathrm{j}} D_{\mathrm{j}},  0_{3\times 15}]
+H_{\mathrm{j}} &= [-s_{\mathrm{j}} D_{\mathrm{j}} [{}^I q_{\mathrm{j}}]_\times,  s_{\mathrm{j}} D_{\mathrm{j}},  0_{3\times 12}]
 \end{aligned}
 $$
 
-符号说明：$H_j$ 是残差对 18 维误差状态的 Jacobian；前两块对应旋转和平移，$q_j$ 是叉乘块中的位置向量，$0_{3\times15}$ 表示其余状态分量的直接导数为零。
+符号说明：$H_j$ 是残差对 18 维误差状态的 Jacobian；前两块对应旋转和平移，${}^Iq_j$ 是叉乘块中的位置向量。论文 v3 式 (17) 写作 $0_{3\times15}$，与式 (2) 的 18 维状态及前两块各 3 列不一致；上式按维数补为 $0_{3\times12}$，尚未通过作者完整实现核验。
 
 所有残差叠加后，使用 IESKF/MAP 更新。$\alpha I$ 用于避免协方差奇异。
 
@@ -124,10 +124,10 @@ $$
 
 时间和存储（Tables III-IV）：
 
-- Gaussian fitting 约 `7.19-12.91 ms/scan`，但 Gaussian 方案的 hash correspondence match 约 `0.57-1.67 ms`，总地图时间 `11.12-19.66 ms`，低于 ikd-Tree 的 `11.24-28.51 ms` 区间中的多数情况。
+- Gaussian fitting 约 `7.19-12.91 ms/scan`，GVM 的 correspondence match 为 `0.62-1.67 ms`，总地图时间为 `11.12-19.66 ms`；表中对应的 ikd-Tree 总地图时间为 `13.19-28.51 ms`。
 - LIO-GVM 存储在 ntu02/ntu04/ntu13/nc01 上为 `3.55/12.61/8.29/4.25 MB`，FAST-LIO2 为 `6.07/21.83/22.19/7.93 MB`。
 
-关键图表：第 4 页 Fig. 3 示意“最近点但分布不相似”的错配；第 6 页 Fig. 5/6 展示低成本 IMU和大高程变化下的轨迹；第 7 页 Fig. 7/8 分别是时间和运行时内存。
+关键图表：第 4 页 Fig. 3 示意“最近点但分布不相似”的错配；第 5 页 Fig. 5 和第 6 页 Fig. 6 展示大高程变化下的位置误差与轨迹；第 6 页 Fig. 7 和第 7 页 Fig. 8 分别是时间和运行时内存。
 
 ![LIO-GVM 代表性实验结果页](assets/lio-gvm-results.png)
 

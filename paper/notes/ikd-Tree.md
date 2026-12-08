@@ -6,6 +6,8 @@ Robotic
 Applications*。作者代码：[hku-mars/ikd-Tree](https://github.com/hku-mars/ikd-Tree)，并作为
 FAST-LIO2 的点地图索引。
 
+截至 2026-12-08，[arXiv 提交记录](https://arxiv.org/abs/2102.10808)只有 v1（2021-02-22），[DOI: 10.48550/arXiv.2102.10808](https://doi.org/10.48550/arXiv.2102.10808)是 arXiv 预印本 DOI。[作者项目](https://github.com/hku-mars/ikd-Tree#related-paper)分别列出该预印本和 FAST-LIO2 期刊论文；此次未查到本题名的独立正式期刊或会议版。以下页码和表号均指本地 arXiv v1。
+
 ## 问题与数据结构
 
 静态 k-d tree 每次地图变化都重建代价高；简单动态树则可能因持续插入而失衡。ikd-Tree

@@ -1,6 +1,8 @@
 # C3P-VoxelMap
 
-论文：[C3P-VoxelMap.pdf](../C3P-VoxelMap.pdf)。标题为 *C3P-VoxelMap: Compact, Cumulative and Coalescible Probabilistic Voxel Mapping*。
+*C3P-VoxelMap: Compact, Cumulative and Coalescible Probabilistic Voxel Mapping*。本笔记的页码、公式和图表以 [arXiv v2，8 页](../C3P-VoxelMap.pdf)为准。截至 2026-12-08，[arXiv 版本记录](https://arxiv.org/abs/2406.01195)的最新版本为 2024-10-10 发布的 v2。
+
+正式版刊于 IEEE/RSJ IROS 2024，页码 7908–7915，2024-12-25 收录于 IEEE Xplore，DOI 为 [10.1109/IROS58592.2024.10801418](https://doi.org/10.1109/IROS58592.2024.10801418)。出版社摘要保留了累积更新、按需合并和实验概述。本次取得出版社摘要与书目信息，正文差异待正式全文核对。作者另提供 2 页附录，推导平面法向和中心的联合协方差如何累积更新。[IEEE Xplore](https://ieeexplore.ieee.org/document/10801418/) · [作者附录](https://github.com/deptrum/c3p-voxelmap/blob/69f9ac63938f7a55d048c48f6a2ec19c00730a69/docs/C3P_VoxelMap_Appendix.pdf)
 
 ## 背景和相关研究
 
@@ -104,7 +106,7 @@ $$
 
 实验使用 KITTI、UTBM 以及 Livox Mid-360 自采数据，算法公平性测试采用单线程；最大体素边长 3 m，八叉树最大层数 3，最小体素边长 0.375 m。KITTI 无 IMU，使用恒速模型。评价包括 ATE、运行时间和内存。
 
-UTBM 的 ATE（m，越小越好，论文 Table II）：
+第 6 页 Table II 为 UTBM ATE，单位为米，表中总平均按各序列帧数加权。
 
 | 方法 | 0713 | 0717 | 0719 | 0720 | 平均 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -118,9 +120,9 @@ UTBM 的 ATE（m，越小越好，论文 Table II）：
 关键图表：
 
 - 第 1 页 Fig. 1 对比了普通体素平面的偏差-方差权衡。
-- 第 6 页 Table II 说明合并后的 UTBM 精度整体优于未合并基线。
-- 第 7 页 Table III/IV 分别给出 KITTI 精度和运行时间；第 8 页 Fig. 6 展示时间随地图层数/规模的变化。
-- 第 7-8 页 Fig. 5/6 说明合并可使墙、地面、天花板等大平面统一，且点数增加时保持近似常量存储。
+- 第 6 页 Table II 比较 C3P-VoxelMap、VoxelMap、Faster-LIO 和 FAST-LIO2 的 UTBM 精度。
+- 第 7 页 Table III/IV 分别给出 KITTI 精度和运行时间。Fig. 5 展示合并如何统一墙、地面和天花板等共面体素。
+- 第 8 页 Fig. 6 比较单层和多层体素图随每体素点数上限变化的内存占用，C3P-VoxelMap 在各自布局下均近似恒定。Table V 给出四个序列的内存占用。
 
 ![C3P-VoxelMap 代表性实验结果页](assets/c3p-voxelmap-results.png)
 
