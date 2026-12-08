@@ -245,7 +245,6 @@ int Mapping::Run()
             down_size_filter_surf_.filter(*feats_undistort_down_);
             std::sort(feats_undistort_down_->points.begin(), feats_undistort_down_->points.end(),
                       [](const PointType& lhs, const PointType& rhs) { return lhs.curvature < rhs.curvature; });
-            feats_down_size_ = feats_undistort_down_->points.size();
 
             // 雷达系协方差与降采样点逐项对应，供本帧迭代复用。
             var_down_lidar_.clear();
@@ -262,7 +261,7 @@ int Mapping::Run()
                 ROS_INFO("iG-LIO GICP enabled at update frame %zu after %d point-plane frames", scan_total_count_ + 1,
                          config_.igGicpPreheatFrames_);
             }
-            if (feats_down_size_ < 5 && !isIgGicpActive_)
+            if (feats_undistort_down_->size() < 5 && !isIgGicpActive_)
             {
                 ROS_WARN("No point, skip this scan!\n");
                 continue;
@@ -317,11 +316,6 @@ int Mapping::Run()
             observation::CommitAcceptedMapUpdate(isObservationRejected_, [this]() { UpdateMap(); });
             update_time_ = ElapsedMilliseconds(t3);
 
-            // std::printf("BA: %.4f %.4f %.4f   \nBG: %.4f %.4f %.4f   \ng: %.4f %.4f %.4f\n",
-            //             state_point_.ba.x(), state_point_.ba.y(), state_point_.ba.z(),
-            //             state_point_.bg.x(), state_point_.bg.y(), state_point_.bg.z(),
-            //             state_point_.grav.get_vect().x(), state_point_.grav.get_vect().y(),
-            //             state_point_.grav.get_vect().z());
             // 发布当前状态及配置启用的地图输出。
             const auto mapCloud = config_.map_publish_en_ ? SnapshotMap() : PointCloudXYZI::Ptr();
             publish_subscribe_.PublishFrame(feats_undistort_, feats_undistort_down_, state_point_, kf_, *imu_process_,

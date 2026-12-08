@@ -146,19 +146,16 @@ class Mapping
     std::unique_ptr<pv_lio_plus::MapManager> map_manager_;
     std::unique_ptr<HVoxObservationGroup> hvox_observations_;
     std::unique_ptr<observation::IgGicpObservation> igGicpObservation_;
-    std::size_t igGicpMapInitScanCount_ = 0;  ///< 预热起点，排除建图前扫描和初始地图帧。
-    bool isIgGicpActive_ = false;            ///< 在预热结束后的第一帧固定切换。
-    bool map_initialized_ = false;
+    std::size_t igGicpMapInitScanCount_ = 0;      ///< 预热起点，排除建图前扫描和初始地图帧。
+    bool isIgGicpActive_                = false;  ///< 在预热结束后的第一帧固定切换。
+    bool map_initialized_               = false;
     bool isObservationRejected_ = false;  ///< 未获有效后验或保护拒绝时，本帧只发布预测，跳过写图。
 
     // -------------------------- ROS transport state ---------------------------
     PublishSubscribe publish_subscribe_;
 
     // -------------------------- Diagnostics/timing ----------------------------
-    double res_mean_last_         = 0.05;
-    double total_residual_        = 0.0;
     int effective_feature_num_    = 0;
-    int feats_down_size_          = 0;
     std::size_t scan_total_count_ = 0;
     double search_time_           = 0.0;
     double eseikf_time_           = 0.0;
@@ -179,7 +176,6 @@ class Mapping
     std::size_t cntIOctreeQueryCallbacks_ = 0;
     double iOctreeQueryStampSec_          = 0.0;
     bool shouldLogIOctreeQueries_         = false;
-    PointCloudXYZI::Ptr feats_with_correspondence_{new PointCloudXYZI()};
 
     static Mapping* active_instance_;
 };

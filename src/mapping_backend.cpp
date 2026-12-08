@@ -202,9 +202,6 @@ bool Mapping::PreparePointPlaneRows(std::size_t cntMatches, esekfom::dyn_share_d
 /** @brief 用 VoxelMap 原生平面和世界系点协方差构建观测。 */
 void Mapping::ObservationModelVoxelMap(state_ikfom& s, esekfom::dyn_share_datastruct<double>& ekfom_data)
 {
-    feats_with_correspondence_->clear();
-    total_residual_ = 0.0;
-
     //* 1.用最新的位姿将点云转换到world地图系
     PointCloudXYZI::Ptr feats_world(new PointCloudXYZI);
     transformLidar2World(s, feats_undistort_down_, feats_world);
@@ -220,7 +217,6 @@ void Mapping::ObservationModelVoxelMap(state_ikfom& s, esekfom::dyn_share_datast
         pv.point_world << feats_world->points[i].x, feats_world->points[i].y, feats_world->points[i].z;
         pv.cov_lidar = var_down_lidar_[i];
         pv.cov_world = transformLidarCovToWorld(pv.point_lidar, kf_, pv.cov_lidar);
-        // pv_list[i] = pv;
     }
 
     const auto t0 = TimingClock::now();
@@ -280,21 +276,15 @@ void Mapping::ObservationModelVoxelMap(state_ikfom& s, esekfom::dyn_share_datast
         J_nq.block<1, 3>(0, 3) = -ptpl_i.normal;
         double sigma_l         = J_nq * ptpl_i.plane_cov * J_nq.transpose();
 
-        // HACK 1. 因为是标量 所以求逆直接用1除
-        // HACK 2. 不同分量的方差用加法来合成 因为公式(12)中的Sigma是对角阵，逐元素运算之后就是对角线上的项目相加
-        // M3D cov         = s.rot * s.offset_R_L_I * ptpl_i.cov_lidar * s.offset_R_L_I.conjugate() * s.rot.conjugate();
+        // 平面参数与世界系点的不确定性共同决定该行的逆方差。
         M3D cov         = ptpl_i.cov_world;
         ekfom_data.R(i) = 1.0 / (sigma_l + norm_vec.transpose() * cov * norm_vec);
     }
-
-    res_mean_last_ = total_residual_ / effective_feature_num_;  //? 未使用，total_residual_ 未计算
 }
 
 /** @brief 按 VoxelMap++ 原生平面参数及残差量化方式构建观测。 */
 void Mapping::ObservationModelVoxelMapPlus(state_ikfom& s, esekfom::dyn_share_datastruct<double>& ekfom_data)
 {
-    total_residual_ = 0.0;
-
     //* 1.用最新的位姿将点云转换到world地图系
     PointCloudXYZI::Ptr feats_world(new PointCloudXYZI);
     transformLidar2World(s, feats_undistort_down_, feats_world);
@@ -366,15 +356,11 @@ void Mapping::ObservationModelVoxelMapPlus(state_ikfom& s, esekfom::dyn_share_da
         // note: 原始 voxelmap++ 中，ptpl_i.point_cov 处使用 lidar 系的 cov，这是导致算法不稳定的一个原因
         ekfom_data.R(i) = 1.0 / (sigma_l + J_pw * ptpl_i.point_cov * J_pw.transpose());
     }
-
-    res_mean_last_ = total_residual_ / effective_feature_num_;  //? 未使用，total_residual_ 未计算
 }
 
 /** @brief 以当前迭代状态查询点图，并由有效点面匹配构建滤波观测。 */
 void Mapping::ObservationModelPointBackend(state_ikfom& s, esekfom::dyn_share_datastruct<double>& ekfom_data)
 {
-    total_residual_ = 0.0;
-
     PointCloudXYZI::Ptr feats_world(new PointCloudXYZI);
     if (config_.map_manager_config().type == MapType::IOctree)
         feats_world = feats_undistort_down_;  // Temporary values; world coordinates are restored below.
@@ -470,16 +456,11 @@ void Mapping::ObservationModelPointBackend(state_ikfom& s, esekfom::dyn_share_da
         ekfom_data.valid       = false;
         return;
     }
-    // Accumulate diagnostics in row order after the parallel observation loop.
-    for (int i = 0; i < effective_feature_num_; ++i) total_residual_ += std::abs(ekfom_data.h(i));
-    res_mean_last_ = total_residual_ / effective_feature_num_;
 }
 
 /** @brief 用 OctVox 原生点面匹配和固定信息量构建观测。 */
 void Mapping::ObservationModelOctVox(state_ikfom& s, esekfom::dyn_share_datastruct<double>& ekfom_data)
 {
-    total_residual_ = 0.0;
-
     PointCloudXYZI::Ptr feats_world(new PointCloudXYZI);
     transformLidar2World(s, feats_undistort_down_, feats_world);
 
@@ -531,16 +512,11 @@ void Mapping::ObservationModelOctVox(state_ikfom& s, esekfom::dyn_share_datastru
         ekfom_data.h(index) = -match.distance;
         ekfom_data.R(index) = 1000.0;
     }
-
-    for (int i = 0; i < effective_feature_num_; ++i) total_residual_ += std::abs(ekfom_data.h(i));
-    res_mean_last_ = total_residual_ / effective_feature_num_;
 }
 
 /** @brief 用 C3P-VoxelMap 的原生点面结果构建观测。 */
 void Mapping::ObservationModelC3P(state_ikfom& s, esekfom::dyn_share_datastruct<double>& ekfom_data)
 {
-    total_residual_ = 0.0;
-
     PointCloudXYZI::Ptr feats_world(new PointCloudXYZI);
     transformLidar2World(s, feats_undistort_down_, feats_world);
 
@@ -597,15 +573,11 @@ void Mapping::ObservationModelC3P(state_ikfom& s, esekfom::dyn_share_datastruct<
         const double sigma_point = (norm_vec.transpose() * match.point_cov * norm_vec)(0, 0);
         ekfom_data.R(i)          = 1.0 / (sigma_plane + sigma_point);
     }
-
-    for (int i = 0; i < effective_feature_num_; ++i) total_residual_ += std::abs(ekfom_data.h(i));
-    res_mean_last_ = total_residual_ / effective_feature_num_;
 }
 
 /** @brief 用 R-VoxelMap 原生测量噪声模型构建观测。 */
 void Mapping::ObservationModelRVoxelMap(state_ikfom& s, esekfom::dyn_share_datastruct<double>& ekfom_data)
 {
-    total_residual_ = 0.0;
     PointCloudXYZI::Ptr feats_world(new PointCloudXYZI);
     transformLidar2World(s, feats_undistort_down_, feats_world);
     const MapPointList points = MakeMapPoints(feats_undistort_down_, feats_world, var_down_lidar_);
@@ -625,7 +597,6 @@ void Mapping::ObservationModelRVoxelMap(state_ikfom& s, esekfom::dyn_share_datas
                                      match.plane_cov, match.lidar_cov, s.rot, s.offset_R_L_I, s.offset_T_L_I,
                                      config_.extrinsic_est_en_, measurement))
         {
-            total_residual_ += std::abs(measurement.residual);
             measurements.push_back(measurement);
         }
     }
@@ -646,14 +617,12 @@ void Mapping::ObservationModelRVoxelMap(state_ikfom& s, esekfom::dyn_share_datas
         ekfom_data.h(i)                         = measurement.residual;
         ekfom_data.R(i)                         = measurement.information;
     }
-    res_mean_last_ = total_residual_ / effective_feature_num_;
 }
 
 /** @brief 在 hVox 固定对应组内，用当前迭代状态构建带符号残差。 */
 void Mapping::ObservationModelHVox(state_ikfom& s, esekfom::dyn_share_datastruct<double>& ekfom_data)
 {
     effective_feature_num_ = 0;
-    total_residual_        = 0.0;
     if (!hvox_observations_)
     {
         ekfom_data.valid = false;
@@ -720,15 +689,12 @@ void Mapping::ObservationModelHVox(state_ikfom& s, esekfom::dyn_share_datastruct
         ekfom_data.h_x.row(i) = row.jacobian;
         ekfom_data.h(i)       = row.residual;
         ekfom_data.R(i)       = row.information;
-        total_residual_ += std::abs(row.residual);
     }
-    res_mean_last_ = total_residual_ / effective_feature_num_;
 }
 
 /** @brief 每次线性化重新查询高度图；地图在整次滤波期间只读，不复用体素指针。 */
 void Mapping::ObservationModelBievr(state_ikfom& s, esekfom::dyn_share_datastruct<double>& data)
 {
-    total_residual_        = 0.0;
     effective_feature_num_ = 0;
     std::vector<observation::ObservationRow, Eigen::aligned_allocator<observation::ObservationRow>> rows;
     rows.reserve(feats_undistort_down_->size());
@@ -756,7 +722,6 @@ void Mapping::ObservationModelBievr(state_ikfom& s, esekfom::dyn_share_datastruc
             return;
         }
         rows.push_back(row);
-        total_residual_ += std::abs(row.innovation_);
     }
     search_time_ += ElapsedMilliseconds(start);
     effective_feature_num_ = static_cast<int>(rows.size());
@@ -775,15 +740,12 @@ void Mapping::ObservationModelBievr(state_ikfom& s, esekfom::dyn_share_datastruc
         data.h(i)       = row.innovation_;
         data.R(i)       = row.information_;
     }
-    res_mean_last_ = total_residual_ / effective_feature_num_;
 }
 
 /** @brief 当前迭代用只读地图重新关联和分类，再以同一位姿及固定对应构建观测。 */
 void Mapping::ObservationModelGenz(state_ikfom& s, esekfom::dyn_share_datastruct<double>& data)
 {
     effective_feature_num_         = 0;
-    total_residual_                = 0.0;
-    res_mean_last_                 = 0.0;
     Eigen::Isometry3d worldFromImu = Eigen::Isometry3d::Identity();
     worldFromImu.linear()          = s.rot.toRotationMatrix();
     worldFromImu.translation()     = s.pos;
@@ -826,8 +788,6 @@ void Mapping::ObservationModelGenz(state_ikfom& s, esekfom::dyn_share_datastruct
     data.h                 = std::move(rows.innovation_);
     data.R                 = std::move(rows.information_);
     effective_feature_num_ = static_cast<int>(matches.size());
-    total_residual_        = rows.totalResidualM_;
-    res_mean_last_         = total_residual_ / effective_feature_num_;
 }
 
 /** @brief 把三维白化对应组装为 IKFoM 对角信息行，失败交给公共帧级回滚。 */

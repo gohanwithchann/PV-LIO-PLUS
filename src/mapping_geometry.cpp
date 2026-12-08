@@ -111,9 +111,6 @@ M3D Mapping::transformLidarCovToWorld(const Eigen::Vector3d& p_lidar,
                     t_var;
 
     return COV_world;
-    // Voxel map 真实实现
-    //    M3D cov_world = R_body * COV_lidar * R_body.conjugate() +
-    //          (-point_crossmat) * rot_var * (-point_crossmat).transpose() + t_var;
 }
 
 /** @brief 按两份扫描的相同索引生成地图点，并传播可用的点协方差。 */
