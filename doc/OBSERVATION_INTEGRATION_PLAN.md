@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | KISS-ICP 启发的 Geman–McClure 权重 | 对已有标量点面残差进行固定尺度鲁棒加权；仅移植权重思想，明确为点面组件变体。 | 已接入。为四个共享点面后端提供默认关闭的选项；不改变已有匹配门限。完整 KISS-ICP 的点点关联和自适应尺度另作后续设计。 |
 | GenZ-ICP 混合观测 | 局部几何分类、点面/点点残差、按匹配点类别计数的混合信息，映射至公共 12 列右扰动。 | 已接入独立对应类型与 `ikdtree` 原生 KNN 邻域，沿用 PV-LIO-PLUS 采样与滤波。 [适配设计](GENZ_HYBRID_DESIGN.md) |
+| [IDW-LIO 方向逆密度权重](../paper/notes/IDW-LIO.md) | 用同一次线性化的有效点面法向统计方位密度，归一化到平均权重 1，再乘入标量逆方差。 | 12 月 2 日论文及作者 F/O 源码已收集。先验证全高仰角回退、符号翻转、单方向退化和重新关联后的行对应，再做同窗开关对照。 |
 
 来源：[KISS-ICP 作者论文](https://arxiv.org/abs/2209.15397)、[固定权重源码](https://github.com/PRBonn/kiss-icp/blob/1ffa7d7512f10bfc8b1185095011fa31184019e3/cpp/kiss_icp/core/Registration.cpp)、[GenZ-ICP 作者论文](https://arxiv.org/abs/2411.06766)、[作者源码](https://github.com/cocel-postech/genz-icp)。固定 GenZ checkout 的核心目录干净，仅 `ros/CMakeLists.txt` 有本地改动；固定提交与脏文件不构成已移植或可沿用旧构建结果的证明。作者参数 `k=σ/3` 的长度单位与被加项 `r^2` 的平方长度不一致，本地实现不沿用该尺度写法。
 

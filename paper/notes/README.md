@@ -1,6 +1,6 @@
 # PV-LIO-PLUS 论文笔记索引
 
-本索引对应 17 篇本地 canonical 论文及其独立笔记。PDF 来源和固定版本见[论文资料清单](../README.md)。论文与本地 PDF 的资料核验日期为 **2026-11-14**；本项目的地图/观测集成范围更新日期为 **2026-11-17**。源代码本地路径和构建状态见[集成计划](../../PLAN.md)及[工作空间构建报告](../../doc/workspace/BUILD_REPORT.md)。
+本索引对应 20 篇本地 论文及其独立笔记。PDF 来源和固定版本见[论文资料清单](../README.md)。论文与本地 PDF 的资料核验日期为 **2026-11-14**；新增三篇的核验日期为 **2026-12-08**。源代码本地路径和构建状态见[集成计划](../../PLAN.md)及[工作空间构建报告](../../doc/workspace/BUILD_REPORT.md)。
 
 当前候选须把新的或实质改进的地图数据结构作为创新点之一；复用已有地图而只改残差、采样、查询算法或估计流程不满足结构准入。获准移植还须保留支撑资格的结构，不能只抽取通用点容器后仍以原方法名义评估。主路线在共享 PV-LIO-PLUS 框架内比较**合格地图结构及其对应观测**。同步、去畸变、IMU 传播、状态、滤波循环和输出由同一框架管理；后端可保留匹配、残差、Jacobian、不确定性和鲁棒权重。严格统一点面观测/权重是单独可选的地图表示或索引消融。完整上游系统是独立端到端基线。资格证据见[地图与观测范围审查](MAP_BACKEND_SCOPE_REVIEW.md)。
 
@@ -26,7 +26,7 @@
 
 2026-11-16 的 `ig_lio_plane` 源码已接入；round 2 node build/link、九个指定构建目标、CTest 9/9（65 个 GTest 条目，ASan 关闭）和配置合成测试通过，该 11-16 Round 2 当时未回放；11-17 同一份 SOLID 逐点时标数据（回归记录 01）上 iG-LIO 与 iG-LIO+GM 的 30 秒回归另已通过，见[运行记录](../../doc/workspace/evidence/INTEGRATION_PROGRESS_20261117.json)。此前 2026-11-14 的 ROS1 共享构建记录指向当时的完整作者 checkout，当前完整 `src/ig_lio` checkout 缺失，不能据此声称当前完整 iG-LIO 包仍存在或可构建。该 selector 的地图核心基于固定作者源文件本地重实现，并使用共享五点 float QR 点面观测。详情及失败轮次说明见[iG-LIO 结果记录](../../doc/workspace/evidence/IG_LIO_RESULTS.json)、[iG-LIO 笔记](iG-LIO.md)、[集成状态](../../doc/INTEGRATION_STATUS.md)和[源码清单](../../doc/workspace/SOURCE_MANIFEST.json)。
 
-## 两项仍待集成的合格地图源码
+## 仍待集成的合格地图源码
 
 这些工作仍需逐项完成地图/观测适配，不是当前 selector。表中注明的结构创新必须在移植后保留。源码固定版本及本地上游构建范围见[集成计划](../../PLAN.md)；构建通过只代表指定目标通过。iG-LIO 的点面地图 selector 已列于上节；完整 GICP 是独立后续观测设计，不代表还缺一个 iG 地图 selector。
 
@@ -34,6 +34,12 @@
 | --- | --- | --- |
 | Hybrid-VoxelMap | [笔记](Hybrid-VoxelMap.md) / [PDF](../Hybrid-VoxelMap.pdf) | 保留语义地图层级并评估 Plane/NDT 观测；标签、缺失输入和两种观测分别记录。 |
 | LIO-GVM | [笔记](LIO-GVM.md) / [PDF](../LIO-GVM.pdf) | 保留 Gaussian 地图结构与对应分布观测设计；作者源码缺失阻断，不以点面退化替代。 |
+| DALIO / MultiMap | [笔记](DALIO.md) / [PDF](../DALIO.pdf) | 公开地图模块的分层锚点、区域近邻与容量淘汰。 |
+| Pelorus | [笔记](Pelorus.md) / [PDF](../Pelorus.pdf) | 分层固定容量分布、成熟度融合与淘汰。 |
+
+## 观测权重候选
+
+[IDW-LIO 笔记](IDW-LIO.md)与[论文](../IDW-LIO.pdf)说明方位投票、有效集归一化及弱方向无支撑时的边界。
 
 ## 结构合格、但本地来源记录尚未确认作者实现的两项论文储备
 

@@ -1,6 +1,6 @@
 # 论文与官方源码资料
 
-论文与源码资料核验日期：2026-11-14；PV-LIO-PLUS 集成范围更新日期：2026-11-17。本目录收录 17 篇论文，覆盖主 README 的算法清单，并补充 FAST-LIO 和 ikd-Tree 原始论文。
+论文与源码资料核验日期：2026-11-14；12 月新增条目核验日期：2026-12-08。本目录收录 20 篇论文，覆盖主 README 的算法清单，并补充 FAST-LIO 和 ikd-Tree 原始论文。
 
 2026-11-14 的资料整理核验了本地 PDF 的页数与 SHA-256，并收录 i-Octree 和 iG-LIO 的作者论文及对应源码快照。已有论文版本继续固定在表列版本，不代表全部都核查为最新版本。2026-11-16 更新的集成范围是：主路线比较共同框架中具备新或实质改进地图数据结构的候选及其对应观测；仅改变残差、采样、查询算法或估计流程不构成结构准入。严格统一观测是可选消融；完整上游系统作为独立端到端基线。当前资格证据和实施条件见[地图与观测范围审查](notes/MAP_BACKEND_SCOPE_REVIEW.md)、[笔记索引](notes/README.md)和[集成计划](../PLAN.md)。
 
@@ -8,7 +8,7 @@
 
 ## 全量资料索引
 
-下表汇总 17 篇本地论文对应的方法、固定版本和作者源码入口，包含已集成地图、当前候选、论文储备及框架来源；它是资料索引，不单独代表当前实施状态。合格地图和论文储备分别列在[笔记索引](notes/README.md)。
+下表汇总 20 篇本地论文对应的方法、固定版本和作者源码入口，包含已集成地图、当前候选、论文储备及框架来源；它是资料索引，不单独代表当前实施状态。合格地图和论文储备分别列在[笔记索引](notes/README.md)。
 
 | 方法 | 本地论文 / 版本 | 作者论文或出版社入口 | 官方源码 |
 | --- | --- | --- | --- |
@@ -30,8 +30,11 @@
 | SV-LIO | [PDF](SV-LIO.pdf)，Electronics 2026 正式版，22 页 | [10.3390/electronics15081744](https://doi.org/10.3390/electronics15081744) | 本地收集记录未确认作者官方源码 |
 | i-Octree | [PDF](i-Octree.pdf)，arXiv v2，7 页 | [2309.08315v2](https://arxiv.org/abs/2309.08315v2) | [i-octree](https://github.com/zhujun3753/i-octree)；已按结构保真方式适配到 `i_octree`，不是未修改上游性能复现 |
 | iG-LIO / incremental VoxelMap | [PDF](iG-LIO.pdf)，RA-L 2024 作者 early access，8 页 | [10.1109/LRA.2024.3349915](https://doi.org/10.1109/LRA.2024.3349915) | [ig_lio](https://github.com/zijiechenrobotics/ig_lio)，固定作者提交 `2d79259e`；原完整 `src/ig_lio` checkout 当前缺失，本地地图核心是基于固定源文件的安全重实现，并接入 `ig_lio_plane` 点面变体；作者 GICP 仍独立待设计；旧构建记录不代表当前完整包可用 |
+| IDW-LIO | [PDF](IDW-LIO.pdf)，arXiv 2612.03804v1，10 页 | [2612.03804v1](https://arxiv.org/abs/2612.03804v1) | [作者源码](https://github.com/MichaelGou-cn/IDW-LIO/tree/d64eaa9ff8a753a38bad811a9e720428d0835e60) · [笔记](notes/IDW-LIO.md) |
+| DALIO | [PDF](DALIO.pdf)，arXiv 2611.40511v2，12 页 | [2611.40511v2](https://arxiv.org/abs/2611.40511v2) | [作者地图模块](https://github.com/hku-mars/MultiMap/tree/159c96962328aeedd32a69ed28690802a7763402) · [笔记](notes/DALIO.md) |
+| Pelorus | [PDF](Pelorus.pdf)，arXiv 2611.22850v1，8 页 | [2611.22850v1](https://arxiv.org/abs/2611.22850v1) | [作者源码](https://github.com/uos/pelorus/tree/a80cadf5786853539defc8c4056e6c4bd1380dd8) · [笔记](notes/Pelorus.md) |
 
-其余既有专题笔记入口见 [notes/README.md](notes/README.md)。17 篇论文的独立笔记及版本差异整理均已补齐；笔记中的结果属于作者报告，不是本工作空间的数据回放结果。
+其余既有专题笔记入口见 [notes/README.md](notes/README.md)。20 篇论文的独立笔记及版本差异整理均已补齐；笔记中的结果属于作者报告，不是本工作空间的数据回放结果。
 
 ## 本项目的集成与复现状态
 

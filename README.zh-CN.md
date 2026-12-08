@@ -50,12 +50,16 @@ FAST-LIO2 和 Faster-LIO 分别通过 ikd-tree、iVox 及本框架的观测适�
 
 ### 已收集源码与后续集成
 
-原始源码快照于 **2026-11-15** 核对；路径相对于工作空间根目录，固定作者提交和兼容性补丁见[源码清单](doc/workspace/SOURCE_MANIFEST.json)。当前工作区已没有完整 `src/ig_lio` checkout；native 地图核心是基于作者提交 `2d79259e3aaa5bbb10d6b13234398760bbacf8f5` 源文件的安全重实现。2026-11-14 的共享构建记录仅描述较早的完整 checkout。新的 `ig_lio_plane` 选择器已接入，round 2 指定构建和合成测试通过；该 Round 2 当时未回放（所需输入缺失）；11-17 在 SOLID 逐点时标数据（回归记录 01）上的独立运行已通过，见[本轮记录](doc/workspace/evidence/INTEGRATION_PROGRESS_20261117.json)。完整 iG-LIO GICP 是单独的观测设计任务。BIEVR 已接入 `bievr`；以下两项地图候选仍无选择器。
+原始源码快照于 **2026-11-15** 核对；路径相对于工作空间根目录，固定作者提交和兼容性补丁见[源码清单](doc/workspace/SOURCE_MANIFEST.json)。当前工作区已没有完整 `src/ig_lio` checkout；native 地图核心是基于作者提交 `2d79259e3aaa5bbb10d6b13234398760bbacf8f5` 源文件的安全重实现。2026-11-14 的共享构建记录仅描述较早的完整 checkout。新的 `ig_lio_plane` 选择器已接入，round 2 指定构建和合成测试通过；该 Round 2 当时未回放（所需输入缺失）；11-17 在 SOLID 逐点时标数据（回归记录 01）上的独立运行已通过，见[本轮记录](doc/workspace/evidence/INTEGRATION_PROGRESS_20261117.json)。完整 iG-LIO GICP 是单独的观测设计任务。BIEVR 已接入 `bievr`；下表列出待接入的地图候选。
 
 | 地图 / 方法 | 已收集的官方源码 | 已记录的编译结果 | 后续集成工作 |
 | --- | --- | --- | --- |
 | Hybrid-VoxelMap | `src/Hybrid-VoxelMap` | 历史共享构建；当前快照待核 | 条件候选：定义语义标签输入及 Plane/NDT 匹配类型，再适配两类残差；纯平面或无标签变体须明确命名。 |
 | LIO-GVM | `upstream/lio_gvm` | 作者发布源码不完整，构建阻塞 | 每体素维护质心/协方差的增量高斯地图；先补齐作者定制 Fast-VGICP、IKFoM 及地图源码，再适配地图与残差。 |
+| DALIO / MultiMap | `upstream/MultiMap` | 已核对地图库源码 | 对照论文验证分裂、锚点查询和淘汰。完整系统需向作者申请。 |
+| Pelorus | `upstream/Pelorus` | 已核对作者源码 | 以 CPU 实现核验分层容量、体素分布融合和淘汰。 |
+
+IDW-LIO 的方向逆密度权重列入第二类候选，可在已有点面匹配上单独评估。 [论文与源码笔记](paper/notes/IDW-LIO.md)
 
 FR-LIO/RC-Vox、SV-LIO 的论文具备地图结构创新依据，但本地收集记录尚未确认官方实现；两者保留为论文储备，待源码核验后再进入实现排期。
 

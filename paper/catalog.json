@@ -1,7 +1,7 @@
 {
   "checked_on": "2026-11-14",
-  "inventory_updated_on": "2026-11-16",
-  "canonical_papers": 17,
+  "inventory_updated_on": "2026-12-08",
+  "canonical_papers": 20,
   "note_archives": 0,
   "papers": [
     {
@@ -246,6 +246,48 @@
       "bytes": 2957761,
       "sha256": "90ad0b49040f3e79996afeab8627643461847e9cc4d427b3324c5a8cc0c6abd2",
       "notes": "notes/iG-LIO.md"
+    },
+    {
+      "algorithm": "IDW-LIO",
+      "file": "IDW-LIO.pdf",
+      "version": "2612.03804v1",
+      "archived_for_notes": false,
+      "pages": 10,
+      "bytes": 5812506,
+      "sha256": "8998170f6af3efdef57d999c826bab386da85bc86824a7a362cecb9684393ba0",
+      "paper_url": "https://arxiv.org/abs/2612.03804v1",
+      "source_repository": "https://github.com/MichaelGou-cn/IDW-LIO",
+      "author_source_status": "verified",
+      "acquisition_url": "https://arxiv.org/pdf/2612.03804v1",
+      "notes": "notes/IDW-LIO.md"
+    },
+    {
+      "algorithm": "DALIO",
+      "file": "DALIO.pdf",
+      "version": "2611.40511v2",
+      "archived_for_notes": false,
+      "pages": 12,
+      "bytes": 8995703,
+      "sha256": "980e967e8b13e1327196f2e62a068b9a4308e7d66dd2df011b488f4026befa76",
+      "paper_url": "https://arxiv.org/abs/2611.40511v2",
+      "source_repository": "https://github.com/hku-mars/MultiMap",
+      "author_source_status": "verified_map_module",
+      "acquisition_url": "https://arxiv.org/pdf/2611.40511v2",
+      "notes": "notes/DALIO.md"
+    },
+    {
+      "algorithm": "Pelorus",
+      "file": "Pelorus.pdf",
+      "version": "2611.22850v1",
+      "archived_for_notes": false,
+      "pages": 8,
+      "bytes": 878509,
+      "sha256": "a652852e8c1bef25ca9e4e510eff2fb05d886daa632b44db8cd14b8c2c3acd25",
+      "paper_url": "https://arxiv.org/abs/2611.22850v1",
+      "source_repository": "https://github.com/uos/pelorus",
+      "author_source_status": "verified",
+      "acquisition_url": "https://arxiv.org/pdf/2611.22850v1",
+      "notes": "notes/Pelorus.md"
     }
   ],
   "verification_scope": "All local PDFs rehashed and page-counted; new source repositories and map-component eligibility reviewed on this date. Existing paper versions were retained, not all asserted as latest."

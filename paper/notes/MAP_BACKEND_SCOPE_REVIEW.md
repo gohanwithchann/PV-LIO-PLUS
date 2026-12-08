@@ -21,7 +21,7 @@
 
 ## 地图结构依据与当前接入状态
 
-页码采用对应固定 PDF 的 1 起始页码，版本与来源见 [catalog.json](../catalog.json)。本地资料包括 17 篇论文；FAST-LIO2 与 ikd-Tree 在表中合并说明。结构依据、源码可用性和框架接入状态分别记录。
+页码采用对应固定 PDF 的 1 起始页码，版本与来源见 [catalog.json](../catalog.json)。本地资料包括 20 篇论文；FAST-LIO2 与 ikd-Tree 在表中合并说明。结构依据、源码可用性和框架接入状态分别记录。
 
 | 方法 / 固定论文 | 当前状态 | 贡献陈述与实际结构证据 |
 | --- | --- | --- |
@@ -38,6 +38,9 @@
 | [Hybrid-VoxelMap](../Hybrid-VoxelMap.pdf) | **未集成** | p1 第一项贡献，p3 §III-B：语义决定每格 Plane/Gaussian 表示并动态转换；改变实际几何单元类型与维护，区别于只按语义调残差权重。 |
 | [BIEVR-LIO](../BIEVR-LIO.pdf) | **已接入 `bievr` 高度图变体** | p2 贡献 1，p3 §III-A：每体素存定向 bump image、高度/权重像素与局部坐标变换，迭代融合细节；资格来自新地图单元，不依赖采样创新。 |
 | [LIO-GVM](../LIO-GVM.pdf) | **未集成，固定源码不完整** | p2 第二项贡献，p5 §IV-D/式 (18)：将 VGICP 式分布提升为可插入/更新/删除的全局哈希高斯地图，维护均值/协方差/计数并以 `M=max(M,N)` 防止历史统计冻结。不是仅更改 Gaussian 残差。 |
+| [DALIO / MultiMap](DALIO.md) | **作者地图库已收集** | §IV-D，按几何分裂并维护锚点与其根索引，公开模块可独立审查。 |
+| [Pelorus](Pelorus.md) | **作者工程已收集** | §III-C–E，四层定容分布、成熟度加权融合及容量淘汰。 |
+| [IDW-LIO](IDW-LIO.md) | **第二类权重候选** | §IV-A–C，通过匹配法向分布重分配信息。 |
 | [FR-LIO / RC-Vox](../FR-LIO.pdf) | **保留论文地图储备，源码未核验** | p2 第二项贡献，p4 §V-A/B：机器人中心、固定大小双层 3D 数组及滚动重用索引，明确提出 RC-Vox 结构；完整子帧与 smoother 不随地图移植。 |
 | [SV-LIO](../SV-LIO.pdf) | **保留论文地图储备，源码/语义输入未核验** | p3 贡献 2，pp9–11 §4.3/式 (10)–(14)：语义引导聚类，离群点下推八个子体素，剩余内点重估平面并维护叶平面的类别概率。改的是递归构建与单元统计，不只是 §4.4/4.5 的语义关联/加权。 |
 | [FAST-LIO](../FAST-LIO.pdf) | **框架来源，不单列地图候选** | p1 贡献为紧耦合滤波、去畸变与 Kalman gain 计算；不能把 FAST-LIO2/ikd-Tree 的结构创新回填给 FAST-LIO 原论文。 |
@@ -93,7 +96,7 @@ PV-LIO、FAST-LIO 属于框架来源。当前十一个地图 selector 的实现�
 | `upstream/lio_gvm` | `c80c968ed7ff` | README、`laserMapping.cpp` 与文件清单，定制地图头仍缺失。 |
 | `upstream/i-Octree` | `25903a33dd7a` | 作者基线 `5b640e05`；固定作者快照及本地兼容性 patch 见 manifest；主线适配 feature `5c27a79`。 |
 
-## 两项待接入地图的实施边界
+## 待接入地图的实施边界
 
 Hybrid-VoxelMap 与 LIO-GVM 尚未接入。BIEVR 当前实现和边界见[设计与实施记录](../../doc/BIEVR_IKFOM_PORT.md)；iG-LIO 的完整 GICP 是另行设计的观测任务。
 
@@ -101,6 +104,7 @@ Hybrid-VoxelMap 与 LIO-GVM 尚未接入。BIEVR 当前实现和边界见[设计
 | --- | --- |
 | Hybrid-VoxelMap | [UnionFindNode](../../../../src/Hybrid-VoxelMap/include/voxelmapplus_util.hpp#L123)的 Plane/Gaussian 类型及语义驱动切换；[NDT 残差](../../../../src/Hybrid-VoxelMap/include/voxelmapplus_util.hpp#L707)和[消费端](../../../../src/Hybrid-VoxelMap/src/voxelMapping.cpp#L915)可抽取。须补标签来源、类别转换、缺标签和退化协方差语义；只留普通平面会丢失支撑资格的混合结构。 |
 | LIO-GVM | 保留全局高斯地图增量融合统计；[h_share_model](../../../../upstream/LIO-GVM/src/laserMapping.cpp#L671)调用 `kalmanCalculate`。但 [README](../../../../upstream/LIO-GVM/README.md#L9)仍注明 `.hpp` 待更新，[包含处](../../../../upstream/LIO-GVM/src/laserMapping.cpp#L62)依赖缺失的 `fast_vgicp/fast_vgicp.hpp`；补齐完整作者实现后才能核对地图/信息模型。 |
+| MultiMap、Pelorus | 分别验证锚点集合/空间查询与分层容量/融合统计。算法笔记记录作者快照和单独验证的边界。 |
 | FR-LIO / RC-Vox；SV-LIO | 论文证明结构资格，尚未核验作者实现；分别跟踪双层数组地图、语义引导递归地图的官方源码与可分离性，不进入当前源码移植排期。 |
 
 

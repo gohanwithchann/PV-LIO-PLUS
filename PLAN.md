@@ -1,6 +1,6 @@
 # PV-LIO-PLUS 地图与观测模型集成计划
 
-> 集成进度更新日期：2026-12-02。论文版本与来源见各自的记录。
+> 集成进度更新日期：2026-12-08。论文版本与来源见各自的记录。
 > 本文记录本地代码状态、上游构建证据和未来集成门槛；不会把构建成功写成数据集精度复现。
 > 历史名称清理已改写提交 ID；旧构建/测试记录保留实际运行时的原始 ID，对应新历史见[提交映射](doc/workspace/evidence/HISTORY_COMMIT_MAP_20261117.json)。
 
@@ -17,6 +17,7 @@
 | 阶段 6：BIEVR / Hybrid | `bievr` 高度图变体已接入；Hybrid 等待输入 | BIEVR 完成原记录短窗、197.190 秒支持窗及第二条 X3 建图序列短窗。两档高度噪声尺度回放完整，标定与精度待验。Hybrid 等待真实逐点语义和类别策略。 |
 | 阶段 7–8：LIO-GVM 与论文储备 | LIO-GVM 缺作者定制头；论文储备未进入实施 | 前置条件满足前不增加 selector。 |
 | 阶段 9：观测/权重 | 四后端可选 GM，`ikdtree` 可选 GenZ 混合观测 | 四后端均有 GM 短窗对照，GenZ 已补 197.190 秒 IMU 支持窗。自适应关联待做。 |
+| 12 月候选评审 | MultiMap、Pelorus 进入地图候选，IDW 进入观测权重候选；三个作者源码快照均已归档 | 先复核 MultiMap 代表点与淘汰、Pelorus 容量与融合、IDW 归一化，再进入组件实现。 |
 
 第一类剩余重点是定位 i-Octree 的 Avia 历史崩溃触发链，使用参考几何标定 BIEVR 高度噪声，以及复查 GICP 长窗差异成因与独立精度。Hybrid、LIO-GVM 分别受语义输入和作者源码完整性约束。第二类的自适应关联另行实施。
 
@@ -39,6 +40,8 @@
 25 条 bag 的两个话题时间索引均已与原始时间戳逐项核对，唯一排除项已在 S3 记录中注明。包含缺口的 20 秒 i-Octree 定向回放输出全部 181 个预期帧。缺口两侧帧尾与预检时间精确对应，末帧排空且正常退出。 [缺口回放证据](doc/workspace/evidence/MAPPING_SKIP_ONE_20261201.json)
 
 节点正常退出时输出 `PV_LIO_INPUT_SUMMARY`，可用实收 LiDAR/IMU 回调计数和队列剩余帧核对选窗。S3 PointCloud2 与 Avia Livox 短窗均核对了实收数、旁路输入哈希、末帧排空及进程退出。S3 样例按 0.2 m 体素独立复算 12090 个质心，导出目录只有 `run.log`、`map.pcd`、`trajectory.txt`，轨迹与节点 TXT 逐字节一致。 [节点接收与导出样例](doc/workspace/evidence/INPUT_SUMMARY_REPLAY_20261201.json)
+
+本轮从上次计划提交（北京时间 12 月 2 日 00:47）查到 12 月 8 日 10:08。按提交日期和 LiDAR/配准关键词检索 arXiv，获得 30 条记录；同期 cs.RO 分类获得 355 条（含交叉列类，两组有重叠）。另查作者项目及其修订与发布记录。IDW-LIO 于 12 月 2 日首发；DALIO 同日发布 v2，地图模块已单独公开；Pelorus 论文首发于 11 月 17 日，本轮补录，并记录本周的对应重查设置变更。同期谱阻尼与冻图工作改变状态更新和地图提交，超出当前两类适配范围。检索时，两组返回记录的最新首次提交日期均为 12 月 5 日，后续收录的论文仍可能落入该窗口。 [arXiv 时窗检索](https://export.arxiv.org/api/query?search_query=%28abs%3Alidar+OR+abs%3A%22laser+scanning%22+OR+abs%3A%22laser+odometry%22+OR+ti%3A%22point+cloud+registration%22%29+AND+submittedDate%3A%5B202612011647+TO+202612080208%5D&max_results=1000) · [DALIO 版本历史](https://arxiv.org/abs/2611.40511) · [Pelorus 配置变更](https://github.com/uos/pelorus/commit/8b4b5b03bc73db25d9657346498d734562b2c34f) · [谱阻尼与冻图论文](https://www.mdpi.com/2673-4117/7/12/700)
 
 ## 1. 项目演进与目标
 
@@ -105,14 +108,16 @@ PV-LIO 最早在 FAST-LIO2 源码框架中以概率体素地图 VoxelMap 替换 
 
 共用滤波主循环不等于共用观测。VoxelMap++、点图适配层、C3P、OctVox 和 R-VoxelMap 的残差、Jacobian、信息量及门限按实际路径分别记录。`nearest_max_range` 对 ikd-tree/iVox 统一为米：ikd-tree 比较第五近邻平方距离与 `r²` 并接受边界，iVox 使用严格 `<r` 且仍受配置附近格域限制。旧 ikd-tree 设置 `v` 原来代表平方距离；要复现旧阈值，新半径应设 `sqrt(v)` 米。现有 iVox 数值不变。细节见[地图与观测范围审查](paper/notes/MAP_BACKEND_SCOPE_REVIEW.md)。
 
-## 4. 两项仍待集成的合格地图候选
+## 4. 待集成的合格地图候选
 
-下列两个项目的地图数据结构满足当前准入条件，源码和输入条件见表。主路线评估结构创新及其对应观测，严格统一点面可作为单独消融。完整上游系统可在独立工作区作为端到端基线。地图适配须保留原结构创新。
+下列四个项目的地图数据结构满足当前准入条件，源码和输入条件见表。主路线评估结构创新及其对应观测，严格统一点面可作为单独消融。完整上游系统可在独立工作区作为端到端基线。地图适配须保留原结构创新。
 
 | 方法 | 本地工程 / 固定作者版本 | 已有上游构建记录 | 计划范围与前置条件 |
 | --- | --- | --- | --- |
 | Hybrid-VoxelMap | `src/Hybrid-VoxelMap`，静态核验 HEAD `b57ce03e`；历史 `89ed71c2` | 历史共享构建；当前 checkout 有未提交修改，旧对象不可读取，未重新验证；不转用旧构建证据 | 当前地图为 UnionFind voxel/Gaussian 与合并 Plane 组合，不是八叉树。逐点语义源、同步、过滤/降采样投票及类别 3 object 处置尚待确认；先满足[输入契约](doc/HYBRID_INPUT_CONTRACT.md)，再评估 typed Plane/NDT 对应观测。无标签路径不得称完整 Hybrid。 |
 | LIO-GVM | `upstream/lio_gvm` / `c80c968e` | 阻塞：构建退出码 1 | 保留 Gaussian 地图/观测设计；需作者补齐定制 Fast-VGICP、IKFoM 和地图头文件后，再验证完整信息模型与状态映射。不可用通用依赖冒充作者接口。 |
+| [DALIO / MultiMap](paper/notes/DALIO.md) | `upstream/MultiMap` / `159c9696` | 已取得作者公开地图库 | 保留分层代表点、根节点的锚点索引及 LRU。先对照公开实现验证分裂、叶更新、查询和淘汰，完整 DALIO 另行申请。 |
+| [Pelorus](paper/notes/Pelorus.md) | `upstream/Pelorus` / `a80cadf5` | 已取得作者 Rust 工程 | 先以 CPU 实现验证四层固定容量、方向一致的平面查询、成熟度融合及淘汰；共同 IKFoM 继续负责状态更新。 |
 
 ## 5. 结构资格通过、但本地作者源码尚未确认的论文储备
 

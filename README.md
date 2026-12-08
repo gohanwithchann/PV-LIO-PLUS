@@ -116,6 +116,10 @@ source/build record is historical.
 | --- | --- | --- | --- |
 | Hybrid-VoxelMap | `src/Hybrid-VoxelMap` | Earlier shared ROS1 build is historical; the current checkout is dirty and the pinned object is unavailable | Conditional candidate: define semantic-label inputs and typed Plane/NDT matches, then adapt both residuals. Identify plane-only or label-free variants explicitly. |
 | LIO-GVM | `upstream/lio_gvm` | Blocked by incomplete author release | Incremental Gaussian voxel map storing centroids/covariances; obtain missing author-specific Fast-VGICP/IKFoM and map source before implementing its map/residual adapter. |
+| DALIO / MultiMap | `upstream/MultiMap` | Source reviewed | Compare the public module’s subdivision, anchor lookup and eviction with the paper. The full DALIO estimator requires an invitation. |
+| Pelorus | `upstream/Pelorus` | Source reviewed | Validate fixed-capacity multiresolution map fusion and eviction using the author’s CPU implementation. |
+
+IDW-LIO is a separate candidate for weighting point-to-plane observations. [Paper and source notes](paper/notes/IDW-LIO.md)
 
 FR-LIO/RC-Vox and SV-LIO also have paper evidence of map-structure contributions,
 but the local collection records do not establish official implementations.

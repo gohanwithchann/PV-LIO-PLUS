@@ -163,6 +163,48 @@
   },
   "sources": [
     {
+      "name": "IDW-LIO",
+      "path": "upstream/IDW-LIO",
+      "repository": "https://github.com/MichaelGou-cn/IDW-LIO",
+      "upstream_commit": "d64eaa9ff8a753a38bad811a9e720428d0835e60",
+      "local_commit": "d64eaa9ff8a753a38bad811a9e720428d0835e60",
+      "branch": "main",
+      "checked_on": "2026-12-08",
+      "scope": "normal-direction inverse-density weighting; both author estimators available",
+      "build_group": "independent research checkout; not built",
+      "local_changes": [],
+      "compatibility_patch": null,
+      "submodules": []
+    },
+    {
+      "name": "MultiMap",
+      "path": "upstream/MultiMap",
+      "repository": "https://github.com/hku-mars/MultiMap",
+      "upstream_commit": "159c96962328aeedd32a69ed28690802a7763402",
+      "local_commit": "159c96962328aeedd32a69ed28690802a7763402",
+      "branch": "main",
+      "checked_on": "2026-12-08",
+      "scope": "public map module of DALIO; full estimator distributed separately by invitation",
+      "build_group": "independent research checkout; not built",
+      "local_changes": [],
+      "compatibility_patch": null,
+      "submodules": []
+    },
+    {
+      "name": "Pelorus",
+      "path": "upstream/Pelorus",
+      "repository": "https://github.com/uos/pelorus",
+      "upstream_commit": "a80cadf5786853539defc8c4056e6c4bd1380dd8",
+      "local_commit": "a80cadf5786853539defc8c4056e6c4bd1380dd8",
+      "branch": "main",
+      "checked_on": "2026-12-08",
+      "scope": "bounded multiresolution voxel distributions, CPU reference and GPU backends",
+      "build_group": "independent research checkout; not built",
+      "local_changes": [],
+      "compatibility_patch": null,
+      "submodules": []
+    },
+    {
       "name": "FAST_LIO",
       "path": "src/FAST_LIO",
       "repository": "git@github.com:hku-mars/FAST_LIO.git",
