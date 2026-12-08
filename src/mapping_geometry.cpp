@@ -78,7 +78,8 @@ void Mapping::transformLidar2World(const state_ikfom& state_point_, const PointC
 }
 
 /** @brief 用当前外参和位姿协方差传播 LiDAR 系点协方差。 */
-M3D Mapping::transformLidarCovToWorld(Eigen::Vector3d& p_lidar, const esekfom::esekf<state_ikfom, 12, input_ikfom>& kf_,
+M3D Mapping::transformLidarCovToWorld(const Eigen::Vector3d& p_lidar,
+                                      const esekfom::esekf<state_ikfom, 12, input_ikfom>& kf_,
                                       const Eigen::Matrix3d& COV_lidar) const
 {
     M3D point_crossmat;
@@ -116,23 +117,21 @@ M3D Mapping::transformLidarCovToWorld(Eigen::Vector3d& p_lidar, const esekfom::e
 }
 
 /** @brief 按两份扫描的相同索引生成地图点，并传播可用的点协方差。 */
-std::vector<MapPoint, Eigen::aligned_allocator<MapPoint>> Mapping::make_manager_points(
-    const PointCloudXYZI::Ptr& points_lidar, const PointCloudXYZI::Ptr& points_world,
-    const std::vector<M3D>& cov_lidar) const
+MapPointList Mapping::MakeMapPoints(const PointCloudXYZI::Ptr& lidarCloud, const PointCloudXYZI::Ptr& worldCloud,
+                                    const std::vector<M3D>& covLidar) const
 {
-    const std::size_t point_count = std::min(points_lidar->size(), points_world->size());
-    pv_lio_plus::MapPointList result;
-    result.reserve(point_count);
-    for (std::size_t i = 0; i < point_count; ++i)
+    const std::size_t cntPoints = std::min(lidarCloud->size(), worldCloud->size());
+    MapPointList result;
+    result.reserve(cntPoints);
+    for (std::size_t i = 0; i < cntPoints; ++i)
     {
-        pv_lio_plus::MapPoint point;
-        point.point_lidar << points_lidar->points[i].x, points_lidar->points[i].y, points_lidar->points[i].z;
-        point.point_world << points_world->points[i].x, points_world->points[i].y, points_world->points[i].z;
-        if (i < cov_lidar.size())
+        MapPoint point;
+        point.point_lidar << lidarCloud->points[i].x, lidarCloud->points[i].y, lidarCloud->points[i].z;
+        point.point_world << worldCloud->points[i].x, worldCloud->points[i].y, worldCloud->points[i].z;
+        if (i < covLidar.size())
         {
-            point.cov_lidar = cov_lidar[i];
-            V3D lidar_point = point.point_lidar;
-            point.cov_world = transformLidarCovToWorld(lidar_point, kf_, point.cov_lidar);
+            point.cov_lidar = covLidar[i];
+            point.cov_world = transformLidarCovToWorld(point.point_lidar, kf_, point.cov_lidar);
         }
         result.emplace_back(point);
     }

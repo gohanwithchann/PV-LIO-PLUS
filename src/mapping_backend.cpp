@@ -181,6 +181,24 @@ M3D Mapping::calc_lidar_cov_for_backend(const V3D& point) const
     return voxel_map_ns::calcLidarCov(safe_point, config_.ranging_cov_, config_.angle_cov_);
 }
 
+/** @brief 为每个有效点面匹配预留一行观测，空匹配沿用滤波器的无效观测路径。 */
+bool Mapping::PreparePointPlaneRows(std::size_t cntMatches, esekfom::dyn_share_datastruct<double>& data)
+{
+    effective_feature_num_ = static_cast<int>(cntMatches);
+    if (effective_feature_num_ < 1)
+    {
+        data.valid = false;
+        ROS_WARN("No Effective Points!");
+        return false;
+    }
+
+    // 12 列依次对应位置、姿态及两组外参，R 的每一项存放该行的信息量。
+    data.h_x.setZero(effective_feature_num_, 12);
+    data.h.resize(effective_feature_num_);
+    data.R.resize(effective_feature_num_, 1);
+    return true;
+}
+
 /** @brief 用 VoxelMap 原生平面和世界系点协方差构建观测。 */
 void Mapping::ObservationModelVoxelMap(state_ikfom& s, esekfom::dyn_share_datastruct<double>& ekfom_data)
 {
@@ -212,19 +230,10 @@ void Mapping::ObservationModelVoxelMap(state_ikfom& s, esekfom::dyn_share_datast
     map_manager_->search(pv_list, ptpl_list, non_match_list);
     search_time_ += ElapsedMilliseconds(t0);
 
-    //* 4.计算用于构建法方程的各矩阵向量，Computation of Measuremnt Jacobian matrix H and measurents vector
-    // TODO 为什么不加上状态量对状态量误差的导数？？？？像quaternion那本书？
-    effective_feature_num_ = ptpl_list.size();
-    if (effective_feature_num_ < 1)
+    if (!PreparePointPlaneRows(ptpl_list.size(), ekfom_data))
     {
-        ekfom_data.valid = false;
-        ROS_WARN("No Effective Points! \n");
         return;
     }
-    ekfom_data.h_x = MatrixXd::Zero(effective_feature_num_,
-                                    12);  //< 观测值对状态量的导数，点面距离只和位姿、外参有关，对其他状态量的导数都是0
-    ekfom_data.h.resize(effective_feature_num_);
-    ekfom_data.R.resize(effective_feature_num_, 1);  // note: 把R作为向量 用的时候转换成diag
 
 #ifdef MP_EN
     omp_set_num_threads(MP_PROC_NUM);
@@ -310,19 +319,10 @@ void Mapping::ObservationModelVoxelMapPlus(state_ikfom& s, esekfom::dyn_share_da
     map_manager_->search(pv_list, ptpl_list, non_match_list);
     search_time_ += ElapsedMilliseconds(t0);
 
-    //* 4.计算用于构建法方程的各矩阵向量，Computation of Measuremnt Jacobian matrix H and measurents vector
-    // TODO 为什么不加上状态量对状态量误差的导数？？？？像quaternion那本书？
-    effective_feature_num_ = ptpl_list.size();
-    if (effective_feature_num_ < 1)
+    if (!PreparePointPlaneRows(ptpl_list.size(), ekfom_data))
     {
-        ekfom_data.valid = false;
-        ROS_WARN("No Effective Points!");
         return;
     }
-    ekfom_data.h_x = MatrixXd::Zero(effective_feature_num_,
-                                    12);  //< 观测值对状态量的导数，点面距离只和位姿、外参有关，对其他状态量的导数都是0
-    ekfom_data.h.resize(effective_feature_num_);
-    ekfom_data.R.resize(effective_feature_num_, 1);  // note: 把R作为向量 用的时候转换成diag
 
 #ifdef MP_EN
     omp_set_num_threads(MP_PROC_NUM);
@@ -380,7 +380,7 @@ void Mapping::ObservationModelPointBackend(state_ikfom& s, esekfom::dyn_share_da
         feats_world = feats_undistort_down_;  // Temporary values; world coordinates are restored below.
     else
         transformLidar2World(s, feats_undistort_down_, feats_world);
-    pv_lio_plus::MapPointList map_points = make_manager_points(feats_undistort_down_, feats_world, var_down_lidar_);
+    pv_lio_plus::MapPointList map_points = MakeMapPoints(feats_undistort_down_, feats_world, var_down_lidar_);
     if (config_.map_manager_config().type == MapType::IOctree) RestoreIOctreeWorldPoints(s, map_points);
 
     auto diagnostics = shouldLogIOctreeQueries_ ? PrepareIOctreeQueryLog(map_points.size()) : IOctreeQueryDiagnostics{};
@@ -407,17 +407,10 @@ void Mapping::ObservationModelPointBackend(state_ikfom& s, esekfom::dyn_share_da
     search_time_ += ElapsedMilliseconds(t0);
     if (!diagnostics.empty()) WriteIOctreeQueryLog(map_points, diagnostics);
 
-    effective_feature_num_ = static_cast<int>(matches.size());
-    if (effective_feature_num_ < 1)
+    if (!PreparePointPlaneRows(matches.size(), ekfom_data))
     {
-        ekfom_data.valid = false;
-        ROS_WARN("No Effective Points!");
         return;
     }
-
-    ekfom_data.h_x = MatrixXd::Zero(effective_feature_num_, 12);
-    ekfom_data.h.resize(effective_feature_num_);
-    ekfom_data.R.resize(effective_feature_num_, 1);
 
 #ifdef MP_EN
     omp_set_num_threads(MP_PROC_NUM);
@@ -490,35 +483,18 @@ void Mapping::ObservationModelOctVox(state_ikfom& s, esekfom::dyn_share_datastru
     PointCloudXYZI::Ptr feats_world(new PointCloudXYZI);
     transformLidar2World(s, feats_undistort_down_, feats_world);
 
-    const std::size_t point_count = std::min(feats_undistort_down_->size(), feats_world->size());
-    pv_lio_plus::MapPointList map_points;
-    map_points.reserve(point_count);
-    for (std::size_t index = 0; index < point_count; ++index)
-    {
-        pv_lio_plus::MapPoint point;
-        point.point_lidar << feats_undistort_down_->points[index].x, feats_undistort_down_->points[index].y,
-            feats_undistort_down_->points[index].z;
-        point.point_world << feats_world->points[index].x, feats_world->points[index].y, feats_world->points[index].z;
-        map_points.emplace_back(point);
-    }
+    const MapPointList mapPoints = MakeMapPoints(feats_undistort_down_, feats_world);
 
     const auto t0 = TimingClock::now();
     pv_lio_plus::PlaneMatchList matches;
     std::vector<V3D> non_match_list;
-    map_manager_->search(map_points, matches, non_match_list);
+    map_manager_->search(mapPoints, matches, non_match_list);
     search_time_ += ElapsedMilliseconds(t0);
 
-    effective_feature_num_ = static_cast<int>(matches.size());
-    if (effective_feature_num_ < 1)
+    if (!PreparePointPlaneRows(matches.size(), ekfom_data))
     {
-        ekfom_data.valid = false;
-        ROS_WARN("No Effective Points!");
         return;
     }
-
-    ekfom_data.h_x = MatrixXd::Zero(effective_feature_num_, 12);
-    ekfom_data.h.resize(effective_feature_num_);
-    ekfom_data.R.resize(effective_feature_num_, 1);
 
 #ifdef MP_EN
     omp_set_num_threads(MP_PROC_NUM);
@@ -568,40 +544,18 @@ void Mapping::ObservationModelC3P(state_ikfom& s, esekfom::dyn_share_datastruct<
     PointCloudXYZI::Ptr feats_world(new PointCloudXYZI);
     transformLidar2World(s, feats_undistort_down_, feats_world);
 
-    const std::size_t point_count = std::min(feats_undistort_down_->size(), feats_world->size());
-    pv_lio_plus::MapPointList map_points;
-    map_points.reserve(point_count);
-    for (std::size_t i = 0; i < point_count; ++i)
-    {
-        pv_lio_plus::MapPoint point;
-        point.point_lidar << feats_undistort_down_->points[i].x, feats_undistort_down_->points[i].y,
-            feats_undistort_down_->points[i].z;
-        point.point_world << feats_world->points[i].x, feats_world->points[i].y, feats_world->points[i].z;
-        if (i < var_down_lidar_.size())
-        {
-            point.cov_lidar = var_down_lidar_[i];
-            point.cov_world = transformLidarCovToWorld(point.point_lidar, kf_, point.cov_lidar);
-        }
-        map_points.emplace_back(point);
-    }
+    const MapPointList mapPoints = MakeMapPoints(feats_undistort_down_, feats_world, var_down_lidar_);
 
     const auto t0 = TimingClock::now();
     pv_lio_plus::PlaneMatchList matches;
     std::vector<V3D> non_match_list;
-    map_manager_->search(map_points, matches, non_match_list);
+    map_manager_->search(mapPoints, matches, non_match_list);
     search_time_ += ElapsedMilliseconds(t0);
 
-    effective_feature_num_ = static_cast<int>(matches.size());
-    if (effective_feature_num_ < 1)
+    if (!PreparePointPlaneRows(matches.size(), ekfom_data))
     {
-        ekfom_data.valid = false;
-        ROS_WARN("No Effective Points!");
         return;
     }
-
-    ekfom_data.h_x = MatrixXd::Zero(effective_feature_num_, 12);
-    ekfom_data.h.resize(effective_feature_num_);
-    ekfom_data.R.resize(effective_feature_num_, 1);
 
 #ifdef MP_EN
     omp_set_num_threads(MP_PROC_NUM);
@@ -654,7 +608,7 @@ void Mapping::ObservationModelRVoxelMap(state_ikfom& s, esekfom::dyn_share_datas
     total_residual_ = 0.0;
     PointCloudXYZI::Ptr feats_world(new PointCloudXYZI);
     transformLidar2World(s, feats_undistort_down_, feats_world);
-    const MapPointList points = make_manager_points(feats_undistort_down_, feats_world, var_down_lidar_);
+    const MapPointList points = MakeMapPoints(feats_undistort_down_, feats_world, var_down_lidar_);
 
     const auto start = TimingClock::now();
     PlaneMatchList matches;
@@ -934,7 +888,7 @@ void Mapping::InitializeMap()
     }
     MapUpdateContext context;
     context.imu_position_world = V3D(state_point_.pos);
-    MapPointList map_points    = make_manager_points(feats_undistort_, feats_world, cov_lidar);
+    MapPointList map_points    = MakeMapPoints(feats_undistort_, feats_world, cov_lidar);
     if (config_.map_manager_config().type == MapType::IOctree) RestoreIOctreeWorldPoints(state_point_, map_points);
     try
     {
@@ -979,7 +933,7 @@ void Mapping::UpdateMap()
     else
         transformLidar2World(state_point_, feats_undistort_down_, feats_world);
 
-    MapPointList map_points = make_manager_points(feats_undistort_down_, feats_world, var_down_lidar_);
+    MapPointList map_points = MakeMapPoints(feats_undistort_down_, feats_world, var_down_lidar_);
     if (config_.map_manager_config().type == MapType::IOctree)
     {
         RestoreIOctreeWorldPoints(state_point_, map_points);

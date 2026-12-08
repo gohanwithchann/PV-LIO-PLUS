@@ -62,6 +62,7 @@ class Mapping
     bool UsesObservationGuard() const;
     static void ObservationModelTrampoline(state_ikfom& state, esekfom::dyn_share_datastruct<double>& ekfom_data);
     void ObservationModel(state_ikfom& state, esekfom::dyn_share_datastruct<double>& ekfom_data);
+    bool PreparePointPlaneRows(std::size_t cntMatches, esekfom::dyn_share_datastruct<double>& data);
     void ObservationModelVoxelMap(state_ikfom& state, esekfom::dyn_share_datastruct<double>& ekfom_data);
     void ObservationModelVoxelMapPlus(state_ikfom& state, esekfom::dyn_share_datastruct<double>& ekfom_data);
     void ObservationModelPointBackend(state_ikfom& state, esekfom::dyn_share_datastruct<double>& ekfom_data);
@@ -76,11 +77,12 @@ class Mapping
     // ---------------------- Geometry and conversion --------------------------
     void transformLidar2World(const state_ikfom& state, const PointCloudXYZI::Ptr& input_cloud,
                               PointCloudXYZI::Ptr& trans_cloud) const;
-    M3D transformLidarCovToWorld(Eigen::Vector3d& point_lidar, const esekfom::esekf<state_ikfom, 12, input_ikfom>& kf,
+    M3D transformLidarCovToWorld(const Eigen::Vector3d& point_lidar,
+                                 const esekfom::esekf<state_ikfom, 12, input_ikfom>& kf,
                                  const Eigen::Matrix3d& cov_lidar) const;
-    std::vector<MapPoint, Eigen::aligned_allocator<MapPoint>> make_manager_points(
-        const PointCloudXYZI::Ptr& points_lidar, const PointCloudXYZI::Ptr& points_world,
-        const std::vector<M3D>& cov_lidar) const;
+    std::vector<MapPoint, Eigen::aligned_allocator<MapPoint>> MakeMapPoints(
+        const PointCloudXYZI::Ptr& lidarCloud, const PointCloudXYZI::Ptr& worldCloud,
+        const std::vector<M3D>& covLidar = {}) const;
     M3D calc_lidar_cov_for_backend(const V3D& point) const;
 
     // ------------------------------ Map lifecycle ----------------------------
